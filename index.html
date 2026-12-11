@@ -22,27 +22,133 @@
       background: var(--bg-color);
       color: var(--text);
       margin: 0;
-      padding: 20px;
+      padding: 16px 20px 20px 20px;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
       overflow-x: hidden;
     }
+
+    /* --- Barre de navigation des onglets --- */
+    .tabs-navbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 1080px;
+      margin-bottom: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 6px 8px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      overflow-x: auto;
+    }
+    .tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      width: auto;
+      max-width: 170px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      transform: none;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+    }
+    .tab-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tab-spin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+      flex-shrink: 0;
+      display: none;
+      animation: pulse-dot 1s infinite;
+    }
+    .tab-btn.spinning .tab-spin-dot {
+      display: inline-block;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .tab-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      line-height: 1;
+      opacity: 0.65;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .tab-close:hover {
+      opacity: 1;
+      background: rgba(239, 68, 68, 0.85);
+      color: white;
+    }
+    .add-tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .add-tab-btn:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: var(--primary);
+      transform: none;
+    }
+
+    /* --- Grille principale (Roue + Panneau droit) --- */
     .container {
       display: grid;
-      grid-template-columns: 360px 700px 360px;
+      grid-template-columns: 700px 360px;
       gap: 20px;
-      max-width: 1460px;
+      max-width: 1080px;
       width: 100%;
-    }
-    
-    /* Colonne gauche pour superposer Historique + Pub */
-    .left-column {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      height: 980px;
     }
 
     .wheel-section {
@@ -51,11 +157,58 @@
       justify-content: flex-start;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      padding: 20px 20px 5px 20px;
+      padding: 18px 20px 8px 20px;
       border-radius: 16px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-      height: 980px;
+      height: 1032px;
     }
+
+    /* Sélecteur de mode */
+    .mode-selector-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--card-border);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .mode-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      transform: none;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
+    }
+    .mode-btn[data-mode="next_win"].active {
+      background: #d97706;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    }
+    .mode-btn[data-mode="sniper"].active {
+      background: #dc2626;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    }
+    .mode-btn[data-mode="auto"].active {
+      background: #059669;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+    }
+
     .wheel-content-area {
       display: flex;
       flex-direction: column;
@@ -66,7 +219,7 @@
       position: relative;
       width: 660px;
       height: 660px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .arrow {
       position: absolute;
@@ -79,16 +232,16 @@
       border-bottom: 20px solid transparent;
       border-right: 34px solid #ef4444;
       z-index: 10;
-      filter: 
-        drop-shadow(1px 0 0 #0f172a) 
-        drop-shadow(-1px 0 0 #0f172a) 
-        drop-shadow(0 1px 0 #0f172a) 
+      filter:
+        drop-shadow(1px 0 0 #0f172a)
+        drop-shadow(-1px 0 0 #0f172a)
+        drop-shadow(0 1px 0 #0f172a)
         drop-shadow(0 -1px 0 #0f172a)
-        drop-shadow(-3px 2px 6px rgba(0,0,0,0.6));
+        drop-shadow(-3px 2px 6px rgba(0, 0, 0, 0.6));
     }
     canvas#wheel {
       border-radius: 50%;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
       display: block;
       cursor: grab;
     }
@@ -96,38 +249,33 @@
       cursor: grabbing;
     }
 
-    .next-win-overlay {
+    /* Badges centraux sur la roue (Temps restant / Élimination auto) */
+    .wheel-status-overlay {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      background: rgba(239, 68, 68, 0.95);
-      color: white;
-      padding: 16px 28px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 1.5rem;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 30px rgba(239, 68, 68, 0.8);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--card-border);
+      color: #f8fafc;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
       pointer-events: none;
       z-index: 20;
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.2s ease;
       text-align: center;
-      text-transform: uppercase;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      max-width: 80%;
     }
-    .next-win-overlay.active {
+    .wheel-status-overlay.active {
       opacity: 1;
-      animation: pulse-glow 2s infinite;
     }
-    @keyframes pulse-glow {
-      0% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); transform: translate(-50%, -50%) scale(1); }
-      50% { box-shadow: 0 0 40px rgba(239, 68, 68, 1); transform: translate(-50%, -50%) scale(1.05); }
-      100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); transform: translate(-50%, -50%) scale(1); }
+    .wheel-status-overlay.auto-elim {
+      background: rgba(220, 38, 38, 0.95);
+      border-color: #fca5a5;
     }
 
     .controls-row {
@@ -153,7 +301,7 @@
       align-items: center;
       justify-content: space-between;
       flex: 1;
-      background: rgba(255,255,255,0.05);
+      background: rgba(255, 255, 255, 0.05);
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--card-border);
@@ -163,17 +311,33 @@
       width: 100px;
       accent-color: var(--primary);
     }
+    .duration-setting {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
     .duration-setting input[type="range"] {
       width: 100%;
-      flex: 1;
-      margin-left: 15px;
+      margin-left: 0;
+    }
+    .duration-setting label {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .duration-setting label strong {
+      color: var(--text);
+    }
+    #durationVal {
+      cursor: pointer;
+      text-decoration: underline dotted rgba(148, 163, 184, 0.5);
     }
     .audio-settings-bar .setting-box {
       gap: 8px;
     }
 
     .mute-btn {
-      background: rgba(255,255,255,0.05);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--card-border);
       color: var(--text);
       width: 40px;
@@ -188,28 +352,44 @@
       transition: all 0.2s;
     }
     .mute-btn:hover {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
     }
     .mute-btn.muted {
       color: #f87171;
       border-color: rgba(239, 68, 68, 0.4);
       background: rgba(239, 68, 68, 0.1);
     }
-    
+
     .action-buttons-group {
       display: grid;
-      grid-template-columns: 80px 1fr 80px;
+      grid-template-columns: 95px 1fr 95px;
       align-items: center;
       width: 100%;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       padding: 0 5px;
     }
     .spin-actions-wrapper {
       display: flex;
-      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
       justify-content: center;
     }
-    
+    .spin-btn-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+    .remaining-time-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #38bdf8;
+      font-variant-numeric: tabular-nums;
+      height: 18px;
+      line-height: 18px;
+    }
+
     .stat-badge {
       font-size: 0.95rem;
       font-weight: 600;
@@ -223,40 +403,27 @@
     #turnsCounterDisplay {
       text-align: right;
     }
-    
+
     #spinBtn {
       width: auto;
       flex: 1;
-      max-width: 280px;
-      height: 44px;
+      max-width: 260px;
+      height: 42px;
       padding: 0 20px;
     }
-    
-    #cancelNextWinBtn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border);
+    #stopAutoBtn {
+      background: #ef4444;
       color: white;
-      height: 44px;
-      width: 44px;
-      flex: none;
-      padding: 0;
-      font-size: 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
+      width: auto;
+      height: 42px;
+      padding: 0 14px;
+      font-size: 0.85rem;
       display: none;
-      transition: all 0.2s;
     }
-    #cancelNextWinBtn:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: #ef4444;
+    #stopAutoBtn:hover {
+      background: #dc2626;
     }
-    #cancelNextWinBtn:disabled {
-      background: rgba(255, 255, 255, 0.02);
-      border-color: var(--card-border);
-      cursor: not-allowed;
-      opacity: 0.5;
-    }
-    
+
     button {
       background: var(--primary);
       color: white;
@@ -279,7 +446,7 @@
       opacity: 0.6;
     }
     .btn-secondary-action {
-      background: rgba(255,255,255,0.05);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--card-border);
       color: #f8fafc;
       width: auto;
@@ -290,80 +457,23 @@
       font-weight: 500;
     }
     .btn-secondary-action:hover:not(:disabled) {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
     }
+
+    /* Panneau droit */
     .panel {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       padding: 18px;
       border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       display: flex;
       flex-direction: column;
     }
-    
-    .panel-history {
-      flex: 1;         
-      min-height: 0;     
-    }
     .panel-add {
-      height: 980px;
-      max-height: 980px;
+      height: 1032px;
+      max-height: 1032px;
     }
-
-    .panel-funbox {
-      display: block; 
-      flex: 0 0 360px; 
-      height: 360px;
-      width: 100%;
-      padding: 0; 
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .funbox-link {
-      display: block;
-      position: absolute;
-      inset: 0; 
-      width: 100%;
-      height: 100%;
-    }
-    
-    .funbox-sprite {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: url('./funbox.jpg');
-      background-size: 300% 300%;
-      transition: opacity 1s ease-in-out;
-    }
-
-    .close-funbox-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.8);
-      color: var(--text-muted);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10;
-      transition: all 0.2s;
-      padding: 0;
-    }
-    .close-funbox-btn:hover {
-      background: rgba(239, 68, 68, 0.9);
-      color: white;
-      border-color: #ef4444;
-    }
-
     .panel-header {
       display: flex;
       justify-content: space-between;
@@ -376,7 +486,7 @@
       color: var(--text);
     }
     .panel h4 {
-      margin: 10px 0 8px 0;
+      margin: 14px 0 8px 0;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
@@ -430,16 +540,10 @@
       border-radius: 6px;
       font-size: 0.85rem;
     }
-    li.next-win-item {
-      color: #fcd34d;
-      font-weight: bold;
-      border-color: rgba(212, 175, 55, 0.4);
-      background: rgba(212, 175, 55, 0.08);
-    }
-    #historyList li, #activeList li {
+    #activeList li {
       cursor: context-menu;
     }
-    #historyList li:hover, #activeList li:hover {
+    #activeList li:hover {
       background: rgba(255, 255, 255, 0.06);
     }
     .empty-msg {
@@ -461,31 +565,24 @@
     .badge-1 { color: #16a34a; }
     .badge-2 { color: #ea580c; }
     .badge-3 { color: #dc2626; }
-    .meta-date {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
+
     .app-version {
       text-align: center;
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: auto;
-      padding-bottom: 10px;
+      padding-bottom: 6px;
     }
-    .panel-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+
+    /* Menus contextuels */
     .context-menu {
       position: fixed;
       background: #1e293b;
       border: 1px solid #475569;
       border-radius: 8px;
       padding: 4px 0;
-      min-width: 150px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      min-width: 175px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
       z-index: 200;
       display: none;
     }
@@ -516,6 +613,8 @@
       background: #475569;
       margin: 4px 0;
     }
+
+    /* Toast */
     .toast-notification {
       position: fixed;
       bottom: 30px;
@@ -537,6 +636,8 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
+
+    /* Modales */
     .modal {
       position: fixed;
       inset: 0;
@@ -547,7 +648,7 @@
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s;
+      transition: opacity 0.25s;
       z-index: 100;
     }
     .modal.active {
@@ -560,7 +661,7 @@
       padding: 24px;
       border-radius: 16px;
       text-align: center;
-      max-width: 420px;
+      max-width: 440px;
       width: 90%;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
@@ -573,6 +674,37 @@
     .btn-secondary:hover { background: #334155; }
     .btn-danger { background: #ef4444; }
     .btn-danger:hover { background: #dc2626; }
+
+    /* Liste de cibles dans la modale Sniper */
+    .sniper-targets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .sniper-target-btn {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sniper-target-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fca5a5;
+      transform: none;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -586,51 +718,45 @@
 </head>
 <body>
 <canvas id="confettiCanvas"></canvas>
-<div class="container">
-  
-  <div class="left-column">
-    <!-- Historique des cases -->
-    <div class="panel panel-history">
-      <div class="panel-header">
-        <h3>Historique des cases</h3>
-        <div class="panel-header-actions">
-          <button id="addAllHistoryBtn" class="clear-all-btn" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Tout ajouter</button>
-        </div>
-      </div>
-      <ul id="historyList"></ul>
-    </div>
-    
-    <!-- Nouveau Bloc Fausses Pubs (Noms Neutres) -->
-    <div class="panel panel-funbox" id="funBoxPanel">
-      <button id="closeFunBoxBtn" class="close-funbox-btn" title="Fermer la pub">✖</button>
-      <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" class="funbox-link">
-        <div id="imgLayer1" class="funbox-sprite"></div>
-        <div id="imgLayer2" class="funbox-sprite" style="opacity: 0;"></div>
-      </a>
-    </div>
-  </div>
 
+<!-- Barre de navigation des onglets -->
+<nav class="tabs-navbar" aria-label="Onglets des roues">
+  <div class="tabs-list" id="tabsList"></div>
+  <button id="addTabBtn" class="add-tab-btn" title="Ajouter une nouvelle roue (10 max)">+</button>
+</nav>
+
+<div class="container">
   <!-- Section Roue -->
   <div class="wheel-section">
+    <!-- Sélecteur de mode -->
+    <div class="mode-selector-bar" id="modeSelectorBar">
+      <button class="mode-btn active" data-mode="classic" title="Choix manuel d'éliminer ou garder la case. À 2 cases, le gagnant est désigné.">Classic</button>
+      <button class="mode-btn" data-mode="auto" title="Élimine automatiquement la case tirée et relance après 3s jusqu'aux 2 dernières cases.">Classic auto</button>
+      <button class="mode-btn" data-mode="next_win" title="La case tirée au prochain lancer remporte immédiatement la partie.">Le prochain gagne</button>
+      <button class="mode-btn" data-mode="sniper" title="La case tirée choisit une autre case de la roue à éliminer.">Sniper</button>
+    </div>
+
+    <!-- Compteurs & Bouton Lancer -->
     <div class="action-buttons-group">
-      <span id="spinCounterDisplay" class="stat-badge" title="nombre de lancer">0</span>
+      <span id="spinCounterDisplay" class="stat-badge" title="Nombre total de lancers (tous onglets)">0</span>
       <div class="spin-actions-wrapper">
-        <button id="spinBtn">Mélanger et lancer la roue</button>
-        <button id="cancelNextWinBtn" title="Annuler le mode 'Le prochain gagne'">❌</button>
+        <div class="spin-btn-row">
+          <button id="spinBtn">Lancer la roue</button>
+          <button id="stopAutoBtn" title="Arrêter le mode automatique">Stop</button>
+        </div>
+        <div id="remainingTimeDisplay" class="remaining-time-badge"></div>
       </div>
-      <span id="turnsCounterDisplay" class="stat-badge" title="nombre de tour">0,00</span>
+      <span id="turnsCounterDisplay" class="stat-badge" title="Nombre total de tours effectués (tous onglets)">0,00</span>
     </div>
 
     <div class="wheel-content-area">
       <div class="wheel-wrapper">
-        <div id="nextWinOverlay" class="next-win-overlay">
-          Le prochain gagne
-        </div>
+        <div id="wheelStatusOverlay" class="wheel-status-overlay"></div>
         <div class="arrow"></div>
         <canvas id="wheel" width="660" height="660"></canvas>
       </div>
     </div>
-    
+
     <div class="controls-row">
       <!-- Outils -->
       <div class="top-tools-bar">
@@ -639,11 +765,11 @@
         <button id="shuffleBtn" class="btn-secondary-action" style="flex: 1;" title="Mélanger l'ordre des cases">Mélanger</button>
       </div>
 
-      <!-- Durée -->
+      <!-- Durée (jusqu'à 69 minutes) -->
       <div class="settings-bar">
         <div class="setting-box duration-setting">
-          <label for="durationInput" style="white-space: nowrap;">Durée: <strong id="durationVal">9s</strong></label>
-          <input type="range" id="durationInput" min="5" max="300" value="9">
+          <input type="range" id="durationInput" min="5" max="4140" value="9">
+          <label for="durationInput">Durée : <strong id="durationVal" title="Cliquer pour saisir une durée précise">9s</strong></label>
         </div>
       </div>
 
@@ -655,7 +781,7 @@
         </div>
         <div class="setting-box">
           <label for="vicVolInput" title="Volume de la victoire">Victoire</label>
-          <input type="range" id="vicVolInput" min="1" max="50" value="100">
+          <input type="range" id="vicVolInput" min="1" max="50" value="20">
           <button id="testVicBtn" class="btn-secondary-action" style="height: 24px; padding: 0 6px; margin-left: 4px;" title="Tester le son">🎵</button>
         </div>
         <button id="muteBtn" class="mute-btn" title="Couper tout le son">🔊</button>
@@ -663,11 +789,11 @@
     </div>
 
     <div class="app-version">
-      Rouedah · version 0.13.0 · kick.com/redkhey
+      Rouedah · version 0.14.0 · kick.com/redkhey
     </div>
   </div>
 
-  <!-- Ajouter une case -->
+  <!-- Panneau droit : Ajouter et gérer les cases -->
   <div class="panel panel-add">
     <div class="panel-header">
       <h3>Ajouter une case</h3>
@@ -677,17 +803,13 @@
       <input type="text" id="itemInput" placeholder="Intitulé..." />
       <button id="addBtn" style="width: auto;">Ajouter</button>
     </div>
-    <div style="display: flex; gap: 10px; margin-top: 10px;">
-      <button id="addNextWinBtn" class="btn-secondary-action" style="flex: 1; border-color: #f59e0b; color: #fcd34d;">Ajouter "Le prochain gagne"</button>
-      <button id="activateNextWinBtn" class="btn-secondary-action" style="width: 44px; flex: none; font-size: 1.1rem; padding: 0; border-color: #ef4444; color: #f87171;" title="Activer directement le mode Le prochain gagne">🏆</button>
-    </div>
-    
-    <h4 style="margin-top:15px;">Cases sur la roue (<span id="count">0</span>)</h4>
+
+    <h4>Cases sur la roue (<span id="count">0</span>)</h4>
     <ul id="activeList"></ul>
   </div>
 </div>
 
-<!-- Menus contextuels -->
+<!-- Menu contextuel sur une part de la roue -->
 <div id="contextMenu" class="context-menu">
   <div class="context-menu-item" id="ctxDuplicate">Ajouter à la roue</div>
   <div class="context-menu-separator"></div>
@@ -697,17 +819,10 @@
   <div class="context-menu-item" id="ctxEdit">Modifier</div>
   <div class="context-menu-separator"></div>
   <div class="context-menu-item danger" id="ctxDelete">Enlever de la roue</div>
+  <div class="context-menu-item danger" id="ctxClearAll">Vider toute la roue</div>
 </div>
-<div id="historyContextMenu" class="context-menu">
-  <div class="context-menu-item" id="hCtxAdd">Ajouter dans la roue</div>
-  <div class="context-menu-separator"></div>
-  <div class="context-menu-item imdb-item" id="hCtxImdb">Recherche IMDB</div>
-  <div class="context-menu-item tmdb-item" id="hCtxTmdb">Recherche TMDB</div>
-  <div class="context-menu-separator"></div>
-  <div class="context-menu-item" id="hCtxEdit">Modifier</div>
-  <div class="context-menu-separator"></div>
-  <div class="context-menu-item danger" id="hCtxDelete">Supprimer</div>
-</div>
+
+<!-- Menu contextuel sur la liste de droite -->
 <div id="activeContextMenu" class="context-menu">
   <div class="context-menu-item" id="aCtxDuplicate">Ajouter à la roue</div>
   <div class="context-menu-separator"></div>
@@ -717,170 +832,116 @@
   <div class="context-menu-item" id="aCtxEdit">Modifier</div>
   <div class="context-menu-separator"></div>
   <div class="context-menu-item danger" id="aCtxDelete">Enlever de la roue</div>
-  <div class="context-menu-item danger" id="aCtxDeleteAll">Tout enlever de la roue</div>
+  <div class="context-menu-item danger" id="aCtxDeleteAll">Tout enlever (ce nom)</div>
+  <div class="context-menu-item danger" id="aCtxClearWheel">Vider toute la roue</div>
+</div>
+
+<!-- Menu contextuel sur un onglet -->
+<div id="tabContextMenu" class="context-menu">
+  <div class="context-menu-item" id="tCtxRename">Renommer l'onglet</div>
+  <div class="context-menu-item danger" id="tCtxDelete">Supprimer l'onglet</div>
 </div>
 
 <div id="toastNotification" class="toast-notification">Notification</div>
 
+<!-- Modale de résultat / victoire / sniper -->
 <div class="modal" id="resultModal">
   <div class="modal-content">
-    <h3 id="modalTitle" style="margin-top:0; font-size: 1.1rem;">Résultat !</h3>
-    <p id="winnerResult" style="font-size: 1.3rem; font-weight: bold; color: #818cf8; word-break: break-word;"></p>
-    <p id="modalSubtitle" style="color: var(--text-muted); font-size: 0.9rem;">Que souhaitez-vous faire ?</p>
-    <div class="modal-actions" id="modalActions">
-      <button class="btn-secondary" id="keepBtn">Ne rien faire</button>
-      <button class="btn-danger" id="removeBtn">Enlever la case</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="confirmModal">
-  <div class="modal-content">
-    <h3 style="margin-top:0; font-size: 1.1rem;" id="confirmTitle">Confirmation</h3>
-    <p id="confirmMessage" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;"></p>
-    <div class="modal-actions">
-      <button class="btn-secondary" id="cancelConfirmBtn">Annuler</button>
-      <button class="btn-danger" id="actionConfirmBtn">Confirmer</button>
-    </div>
+    <h3 id="modalTitle" style="margin-top:0; font-size: 1.15rem;">Résultat !</h3>
+    <p id="winnerResult" style="font-size: 1.3rem; font-weight: bold; color: #818cf8; word-break: break-word; margin: 12px 0;"></p>
+    <p id="modalSubtitle" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0;">Que souhaitez-vous faire ?</p>
+    <div id="sniperTargetsContainer" class="sniper-targets-list" style="display: none;"></div>
+    <div class="modal-actions" id="modalActions"></div>
   </div>
 </div>
 
 <script>
-  // --- Blocage global du clic droit du navigateur ---
-  document.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-  });
+  // Blocage du menu contextuel natif du navigateur
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  // --- LOGIQUE BLOC "FUNBOX" (Fausses Pubs Sans Détection) ---
-  let lastFunBoxIndex = -1;
-  let activeLayer = 1;
-  const spritePositions = [
-    '0% 0%', '50% 0%', '100% 0%', 
-    '0% 50%', '50% 50%', '100% 50%', 
-    '0% 100%', '50% 100%', '100% 100%'
-  ];
-
-  function initFunBox() {
-    lastFunBoxIndex = Math.floor(Math.random() * 9);
-    document.getElementById('imgLayer1').style.backgroundPosition = spritePositions[lastFunBoxIndex];
-    document.getElementById('imgLayer1').style.opacity = 1;
-    setInterval(changeFunBox, 60000); 
-  }
-
-  function changeFunBox() {
-    let nextIndex;
-    do {
-      nextIndex = Math.floor(Math.random() * 9);
-    } while (nextIndex === lastFunBoxIndex);
-    lastFunBoxIndex = nextIndex;
-
-    const nextPos = spritePositions[nextIndex];
-    
-    if (activeLayer === 1) {
-      document.getElementById('imgLayer2').style.backgroundPosition = nextPos;
-      document.getElementById('imgLayer2').style.opacity = 1;
-      document.getElementById('imgLayer1').style.opacity = 0;
-      activeLayer = 2;
-    } else {
-      document.getElementById('imgLayer1').style.backgroundPosition = nextPos;
-      document.getElementById('imgLayer1').style.opacity = 1;
-      document.getElementById('imgLayer2').style.opacity = 0;
-      activeLayer = 1;
-    }
-  }
-
-  document.getElementById('closeFunBoxBtn').addEventListener('click', () => {
-    document.getElementById('funBoxPanel').style.display = 'none';
-  });
-
-  initFunBox();
-  // ----------------------------------------
-
-
-  // --- Constantes ---
   const TWO_PI = Math.PI * 2;
+  const MAX_TABS = 10;
+  const MIN_TABS = 1;
+  const MAX_ITEMS_PER_WHEEL = 100;
+  const MAX_DURATION_SECONDS = 69 * 60; // 4140s (69 minutes)
 
-  function deleteCookie(name) {
-    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-  }
+  // --- Clés LocalStorage ---
+  const STORAGE_KEYS = {
+    TABS: 'rouedah_v2_tabs',
+    ACTIVE_TAB: 'rouedah_v2_active_tab',
+    STATS: 'rouedah_v2_global_stats',
+    AUDIO: 'rouedah_v2_audio'
+  };
 
-  function getOldCookie(name) {
-    return document.cookie.split('; ').reduce((r, v) => {
-      const parts = v.split('=');
-      return parts[0] === name ? JSON.parse(decodeURIComponent(parts[1])) : r;
-    }, null);
-  }
-
-  function saveData(name, value) {
+  function saveJSON(key, value) {
     try {
-      localStorage.setItem(name, JSON.stringify(value));
-      return value;
+      localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {
-      return value;
+      console.error('Erreur localStorage :', e);
     }
   }
 
-  function loadData(name) {
-    const localItem = localStorage.getItem(name);
-    if (localItem !== null) {
-      return JSON.parse(localItem);
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw !== null ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
     }
-    const cookieItem = getOldCookie(name);
-    if (cookieItem !== null) {
-      saveData(name, cookieItem);
-      deleteCookie(name);
-      return cookieItem;
-    }
-    return null;
   }
 
-  function formatDurationText(seconds) {
-    if (seconds < 60) return `${seconds}s`;
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
-    return s > 0 ? `${m}m ${s}s` : `${m}m`;
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
   }
 
-  let isMuted = loadData('wheel_muted') || false;
-  let tickVolume = parseFloat(loadData('wheel_tick_vol') ?? 1); 
-  let victoryVolume = parseFloat(loadData('wheel_victory_vol') ?? 0.2);
+  function formatDurationLabel(seconds) {
+    const sTotal = Math.round(seconds);
+    if (sTotal < 60) return `${sTotal}s`;
+    const m = Math.floor(sTotal / 60);
+    const s = sTotal % 60;
+    return s > 0 ? `${m}m ${String(s).padStart(2, '0')}s` : `${m}m`;
+  }
+
+  function formatRemainingTime(secondsLeft) {
+    if (secondsLeft <= 0) return '0,0s';
+    if (secondsLeft < 10) {
+      return `${secondsLeft.toFixed(1).replace('.', ',')}s`;
+    }
+    const ceilSec = Math.ceil(secondsLeft);
+    if (ceilSec < 60) return `${ceilSec}s`;
+    const m = Math.floor(ceilSec / 60);
+    const s = ceilSec % 60;
+    return `${m}m ${String(s).padStart(2, '0')}s`;
+  }
+
+  // --- Audio Global ---
+  const savedAudio = loadJSON(STORAGE_KEYS.AUDIO, {
+    isMuted: false,
+    tickVolume: 1,
+    victoryVolume: 0.2
+  });
+
+  let isMuted = !!savedAudio.isMuted;
+  let tickVolume = parseFloat(savedAudio.tickVolume ?? 1);
+  let victoryVolume = parseFloat(savedAudio.victoryVolume ?? 0.2);
 
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const victorySound = new Audio('victory-zelda-fix.mp3'); 
+  const victorySound = new Audio('victory-zelda-fix.mp3');
   victorySound.volume = victoryVolume;
 
-  const tickVolInput = document.getElementById('tickVolInput');
-  const vicVolInput = document.getElementById('vicVolInput');
-  const testVicBtn = document.getElementById('testVicBtn');
-
-  tickVolInput.value = tickVolume * 100;
-  vicVolInput.value = victoryVolume * 100;
-
-  tickVolInput.addEventListener('input', (e) => {
-    tickVolume = e.target.value / 100;
-    saveData('wheel_tick_vol', tickVolume);
-  });
-
-  vicVolInput.addEventListener('input', (e) => {
-    victoryVolume = e.target.value / 100;
-    victorySound.volume = victoryVolume;
-    saveData('wheel_victory_vol', victoryVolume);
-  });
-
-  testVicBtn.addEventListener('click', () => {
-    if (isMuted) return;
-    victorySound.volume = victoryVolume;
-    victorySound.currentTime = 0;
-    victorySound.play().catch(e => console.log("Lecture audio bloquée :", e));
-  });
+  function saveAudioSettings() {
+    saveJSON(STORAGE_KEYS.AUDIO, { isMuted, tickVolume, victoryVolume });
+  }
 
   function playTickSound() {
     if (isMuted || tickVolume === 0) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    
+
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    
+
     osc.type = 'sine';
     osc.frequency.setValueAtTime(300, audioCtx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.03);
@@ -900,11 +961,73 @@
     if (isMuted || victoryVolume === 0) return;
     victorySound.volume = victoryVolume;
     victorySound.currentTime = 0;
-    victorySound.play().catch(error => {
-        console.log("Lecture audio bloquée :", error);
+    victorySound.play().catch(() => {});
+  }
+
+  // --- Statistiques Globales Unifiées + Migration depuis l'ancienne roue ---
+  const globalStats = loadJSON(STORAGE_KEYS.STATS, {
+    totalSpins: 0,
+    totalDeltaDegrees: 0
+  });
+
+  function migrateAndCleanLegacyStorage() {
+    const legacySpins = loadJSON('wheel_total_spins', null);
+    const legacyDegrees = loadJSON('wheel_total_degrees', null);
+    let migrated = false;
+
+    if (typeof legacySpins === 'number' && isFinite(legacySpins)) {
+      globalStats.totalSpins += legacySpins;
+      migrated = true;
+    }
+    if (typeof legacyDegrees === 'number' && isFinite(legacyDegrees)) {
+      globalStats.totalDeltaDegrees += legacyDegrees;
+      migrated = true;
+    }
+
+    if (migrated) {
+      saveJSON(STORAGE_KEYS.STATS, globalStats);
+    }
+
+    const legacyKeys = [
+      'wheel_total_spins',
+      'wheel_total_degrees',
+      'wheel_items',
+      'wheel_history',
+      'wheel_duration',
+      'wheel_next_win',
+      'wheel_muted',
+      'wheel_tick_vol',
+      'wheel_victory_vol'
+    ];
+    legacyKeys.forEach(key => {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
     });
   }
 
+  migrateAndCleanLegacyStorage();
+
+  const spinCounterDisplay = document.getElementById('spinCounterDisplay');
+  const turnsCounterDisplay = document.getElementById('turnsCounterDisplay');
+
+  function updateGlobalStatsUI() {
+    spinCounterDisplay.textContent = globalStats.totalSpins.toLocaleString('fr-FR');
+    const totalTurns = globalStats.totalDeltaDegrees / 360;
+    turnsCounterDisplay.textContent = totalTurns.toLocaleString('fr-FR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function persistGlobalStats() {
+    saveJSON(STORAGE_KEYS.STATS, globalStats);
+    updateGlobalStatsUI();
+  }
+
+  updateGlobalStatsUI();
+
+  // --- Confettis ---
   const confettiCanvas = document.getElementById('confettiCanvas');
   const cCtx = confettiCanvas.getContext('2d');
   let confettiParticles = [];
@@ -936,14 +1059,13 @@
     }
 
     if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
-    
+
     function animateConfetti() {
       cCtx.resetTransform();
       cCtx.globalAlpha = 1;
       cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      
-      let alive = false;
 
+      let alive = false;
       confettiParticles.forEach(p => {
         p.x += p.vx;
         p.y += p.vy;
@@ -966,24 +1088,23 @@
       if (alive) {
         confettiAnimationId = requestAnimationFrame(animateConfetti);
       } else {
-        cCtx.resetTransform();
         cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       }
     }
     animateConfetti();
   }
 
+  // --- Toast ---
   let toastTimer;
   function showToast(message) {
     const toast = document.getElementById('toastNotification');
     toast.textContent = message;
     toast.classList.add('active');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('active');
-    }, 2800);
+    toastTimer = setTimeout(() => toast.classList.remove('active'), 2800);
   }
 
+  // --- Gestion des couleurs pastel ---
   function assignHarmoniousColors(array) {
     if (array.length === 0) return;
     let currentHue = Math.floor(Math.random() * 360);
@@ -1003,177 +1124,332 @@
     }
   }
 
-  function filterUniqueHistory(arr) {
-    const seen = new Set();
-    return arr.filter(item => {
-      const key = item.text.trim().toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
+  function getPastelColor(hue) {
+    return `hsl(${hue}, 75%, 78%)`;
+  }
+
+  // --- Gestion des Onglets (1 min à 10 max) ---
+  function createTabObject(name, defaultItems = null) {
+    const items = defaultItems || [
+      { id: Date.now() + 1, text: 'Option 1' },
+      { id: Date.now() + 2, text: 'Option 2' }
+    ];
+    assignHarmoniousColors(items);
+    return {
+      id: 'tab_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      name: name,
+      items: items,
+      mode: 'classic', // 'classic' | 'auto' | 'next_win' | 'sniper'
+      duration: 9,
+      currentRotation: 0,
+      // États runtime (non sauvegardés dans localStorage)
+      isSpinning: false,
+      isSuspense: false,
+      isAutoWaiting: false,
+      autoStatusText: '',
+      autoTimerId: null,
+      suspenseTimerId: null,
+      spinAnim: null,
+      remainingTime: 0,
+      winningIndex: null,
+      lastSliceIndex: -1,
+      isTwoItemsDuel: false,
+      pendingModal: null
+    };
+  }
+
+  function hydrateTabs() {
+    const saved = loadJSON(STORAGE_KEYS.TABS, null);
+    if (!Array.isArray(saved) || saved.length === 0) {
+      const first = createTabObject('Roue 1', [
+        { id: 1, text: 'Dune : Deuxième Partie' },
+        { id: 2, text: 'Le Comte de Monte-Cristo' }
+      ]);
+      return [first];
+    }
+    return saved.slice(0, MAX_TABS).map((t, idx) => {
+      const items = Array.isArray(t.items) ? t.items : [];
+      if (items.some(it => typeof it.hue !== 'number')) {
+        assignHarmoniousColors(items);
+      }
+      return {
+        id: t.id || ('tab_' + idx + '_' + Date.now()),
+        name: t.name || `Roue ${idx + 1}`,
+        items: items,
+        mode: ['classic', 'auto', 'next_win', 'sniper'].includes(t.mode) ? t.mode : 'classic',
+        duration: Math.min(MAX_DURATION_SECONDS, Math.max(5, parseInt(t.duration, 10) || 9)),
+        currentRotation: typeof t.currentRotation === 'number' ? t.currentRotation : 0,
+        isSpinning: false,
+        isSuspense: false,
+        isAutoWaiting: false,
+        autoStatusText: '',
+        autoTimerId: null,
+        suspenseTimerId: null,
+        spinAnim: null,
+        remainingTime: 0,
+        winningIndex: null,
+        lastSliceIndex: -1,
+        isTwoItemsDuel: false,
+        pendingModal: null
+      };
     });
   }
 
-  function enforceHistoryLimit() {
-    if (historyItems.length > 100) {
-      historyItems = historyItems.slice(-100);
-      saveState();
-    }
+  let tabs = hydrateTabs();
+  let activeTabId = loadJSON(STORAGE_KEYS.ACTIVE_TAB, tabs[0].id);
+  if (!tabs.some(t => t.id === activeTabId)) {
+    activeTabId = tabs[0].id;
   }
 
-  let items = loadData('wheel_items') || [
-    { id: 1, text: 'Dune : Deuxième Partie', date: '24/07/2026 00:00' },
-    { id: 2, text: 'Le Comte de Monte-Cristo', date: '24/07/2026 00:05' }
-  ];
-  assignHarmoniousColors(items);
-  
-  let rawHistory = loadData('wheel_history') || [...items];
-  let historyItems = filterUniqueHistory(rawHistory);
-  enforceHistoryLimit();
-  
-  let savedDuration = loadData('wheel_duration') || 9;
-  let isNextWinActive = loadData('wheel_next_win') === true;
-
-  let totalSpins = loadData('wheel_total_spins') || 0;
-  let totalDeltaDegrees = loadData('wheel_total_degrees') || 0;
-
-  const spinCounterDisplay = document.getElementById('spinCounterDisplay');
-  const turnsCounterDisplay = document.getElementById('turnsCounterDisplay');
-
-  function updateStatsUI() {
-    spinCounterDisplay.textContent = totalSpins.toLocaleString('fr-FR');
-    const totalTurns = totalDeltaDegrees / 360;
-    turnsCounterDisplay.textContent = totalTurns.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function getActiveTab() {
+    return tabs.find(t => t.id === activeTabId) || tabs[0];
   }
-  updateStatsUI();
-  
-  let currentRotation = 0;
-  let isSpinning = false;
-  let isSuspense = false;
-  let winningIndex = null;
-  let lastSliceIndex = -1;
-  let pendingAction = null;
-  
-  let selectedSliceIndex = null;
-  let selectedHistoryIndex = null;
-  let selectedActiveKey = null;
-  let selectedActiveOriginalText = null;
-  
-  let isTwoItemsDuel = false;
-  let isDraggingWheel = false;
-  let startMouseAngle = 0;
-  let startRotation = 0;
-  let lastDragAngle = 0;
 
+  function persistTabs() {
+    const serializable = tabs.map(t => ({
+      id: t.id,
+      name: t.name,
+      items: t.items,
+      mode: t.mode,
+      duration: t.duration,
+      currentRotation: t.currentRotation
+    }));
+    saveJSON(STORAGE_KEYS.TABS, serializable);
+    saveJSON(STORAGE_KEYS.ACTIVE_TAB, activeTabId);
+  }
+
+  // --- Références DOM ---
+  const tabsListEl = document.getElementById('tabsList');
+  const addTabBtn = document.getElementById('addTabBtn');
+  const modeSelectorBar = document.getElementById('modeSelectorBar');
   const canvas = document.getElementById('wheel');
   const ctx = canvas.getContext('2d');
   const spinBtn = document.getElementById('spinBtn');
+  const stopAutoBtn = document.getElementById('stopAutoBtn');
+  const remainingTimeDisplay = document.getElementById('remainingTimeDisplay');
+  const wheelStatusOverlay = document.getElementById('wheelStatusOverlay');
   const shuffleBtn = document.getElementById('shuffleBtn');
   const doubleBtn = document.getElementById('doubleBtn');
   const removeDuplicatesBtn = document.getElementById('removeDuplicatesBtn');
-  const muteBtn = document.getElementById('muteBtn');
-  const addBtn = document.getElementById('addBtn');
-  const addNextWinBtn = document.getElementById('addNextWinBtn');
-  const activateNextWinBtn = document.getElementById('activateNextWinBtn');
-  const cancelNextWinBtn = document.getElementById('cancelNextWinBtn');
-  const itemInput = document.getElementById('itemInput');
-  const activeList = document.getElementById('activeList');
-  const historyList = document.getElementById('historyList');
-  const countSpan = document.getElementById('count');
   const durationInput = document.getElementById('durationInput');
   const durationVal = document.getElementById('durationVal');
-  const nextWinOverlay = document.getElementById('nextWinOverlay');
+  const tickVolInput = document.getElementById('tickVolInput');
+  const vicVolInput = document.getElementById('vicVolInput');
+  const testVicBtn = document.getElementById('testVicBtn');
+  const muteBtn = document.getElementById('muteBtn');
   const clearActiveBtn = document.getElementById('clearActiveBtn');
-  const addAllHistoryBtn = document.getElementById('addAllHistoryBtn');
-  
-  const contextMenu = document.getElementById('contextMenu');
-  const ctxEdit = document.getElementById('ctxEdit');
-  const ctxDuplicate = document.getElementById('ctxDuplicate');
-  const ctxImdb = document.getElementById('ctxImdb');
-  const ctxTmdb = document.getElementById('ctxTmdb');
-  const ctxDelete = document.getElementById('ctxDelete');
-  
-  const historyContextMenu = document.getElementById('historyContextMenu');
-  const hCtxAdd = document.getElementById('hCtxAdd');
-  const hCtxEdit = document.getElementById('hCtxEdit');
-  const hCtxImdb = document.getElementById('hCtxImdb');
-  const hCtxTmdb = document.getElementById('hCtxTmdb');
-  const hCtxDelete = document.getElementById('hCtxDelete');
+  const itemInput = document.getElementById('itemInput');
+  const addBtn = document.getElementById('addBtn');
+  const countSpan = document.getElementById('count');
+  const activeList = document.getElementById('activeList');
 
+  // Menus contextuels
+  const contextMenu = document.getElementById('contextMenu');
   const activeContextMenu = document.getElementById('activeContextMenu');
-  const aCtxEdit = document.getElementById('aCtxEdit');
-  const aCtxDuplicate = document.getElementById('aCtxDuplicate');
-  const aCtxImdb = document.getElementById('aCtxImdb');
-  const aCtxTmdb = document.getElementById('aCtxTmdb');
-  const aCtxDelete = document.getElementById('aCtxDelete');
-  const aCtxDeleteAll = document.getElementById('aCtxDeleteAll');
-  
+  const tabContextMenu = document.getElementById('tabContextMenu');
+
+  // Modale
   const modal = document.getElementById('resultModal');
   const modalTitle = document.getElementById('modalTitle');
   const winnerResult = document.getElementById('winnerResult');
   const modalSubtitle = document.getElementById('modalSubtitle');
+  const sniperTargetsContainer = document.getElementById('sniperTargetsContainer');
   const modalActions = document.getElementById('modalActions');
-  const confirmModal = document.getElementById('confirmModal');
-  const confirmTitle = document.getElementById('confirmTitle');
-  const confirmMessage = document.getElementById('confirmMessage');
-  const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
-  const actionConfirmBtn = document.getElementById('actionConfirmBtn');
 
-  durationInput.value = savedDuration;
-  durationVal.textContent = formatDurationText(savedDuration);
-  updateMuteUI();
+  // --- Rendu de la barre d'onglets ---
+  function renderTabsBar() {
+    tabsListEl.innerHTML = '';
+    tabs.forEach(tab => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (tab.id === activeTabId ? ' active' : '') + ((tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) ? ' spinning' : '');
+      btn.dataset.tabId = tab.id;
+      btn.title = `${tab.name} (Double-clic pour renommer)`;
 
-  if (isNextWinActive) {
-    nextWinOverlay.classList.add('active');
-    cancelNextWinBtn.style.display = 'block';
-    cancelNextWinBtn.disabled = false;
-    addNextWinBtn.disabled = true;
-    activateNextWinBtn.disabled = true;
-  } else {
-    cancelNextWinBtn.style.display = 'none';
-    cancelNextWinBtn.disabled = true;
-    addNextWinBtn.disabled = false;
-    activateNextWinBtn.disabled = false;
+      const dot = document.createElement('span');
+      dot.className = 'tab-spin-dot';
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'tab-title';
+      titleSpan.textContent = tab.name;
+
+      btn.appendChild(dot);
+      btn.appendChild(titleSpan);
+
+      if (tabs.length > MIN_TABS) {
+        const closeSpan = document.createElement('span');
+        closeSpan.className = 'tab-close';
+        closeSpan.textContent = '✕';
+        closeSpan.title = 'Supprimer cet onglet';
+        closeSpan.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteTab(tab.id);
+        });
+        btn.appendChild(closeSpan);
+      }
+
+      btn.addEventListener('click', () => {
+        if (activeTabId !== tab.id) {
+          switchTab(tab.id);
+        }
+      });
+
+      btn.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        renameTab(tab.id);
+      });
+
+      btn.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAllContextMenus();
+        contextTabId = tab.id;
+        const delItem = document.getElementById('tCtxDelete');
+        if (tabs.length <= MIN_TABS) delItem.classList.add('disabled');
+        else delItem.classList.remove('disabled');
+        tabContextMenu.style.top = `${e.clientY}px`;
+        tabContextMenu.style.left = `${e.clientX}px`;
+        tabContextMenu.classList.add('active');
+      });
+
+      tabsListEl.appendChild(btn);
+    });
+
+    addTabBtn.disabled = tabs.length >= MAX_TABS;
+    addTabBtn.style.display = tabs.length >= MAX_TABS ? 'none' : 'flex';
   }
 
-  // --- LOGIQUE "Le prochain gagne" ---
-  activateNextWinBtn.addEventListener('click', () => {
-    isNextWinActive = true;
-    saveData('wheel_next_win', true);
-    nextWinOverlay.classList.add('active');
-    showToast("Mode 'Le prochain gagne' activé !");
-    
-    // Nettoyer les éventuelles cases déjà sur la roue
-    items = items.filter(item => item.text.trim().toLowerCase() !== "le prochain gagne");
-    assignHarmoniousColors(items);
-    saveState();
+  function addNewTab() {
+    if (tabs.length >= MAX_TABS) {
+      showToast(`Limite de ${MAX_TABS} onglets atteinte.`);
+      return;
+    }
+    let counter = tabs.length + 1;
+    let candidate = `Roue ${counter}`;
+    while (tabs.some(t => t.name === candidate)) {
+      counter++;
+      candidate = `Roue ${counter}`;
+    }
+    const newTab = createTabObject(candidate);
+    tabs.push(newTab);
+    activeTabId = newTab.id;
+    persistTabs();
+    syncUIWithActiveTab();
+  }
+
+  function deleteTab(tabId) {
+    if (tabs.length <= MIN_TABS) return;
+    const idx = tabs.findIndex(t => t.id === tabId);
+    if (idx === -1) return;
+
+    const target = tabs[idx];
+    if (target.autoTimerId) clearTimeout(target.autoTimerId);
+    if (target.suspenseTimerId) clearTimeout(target.suspenseTimerId);
+
+    tabs.splice(idx, 1);
+    if (activeTabId === tabId) {
+      const nextTab = tabs[Math.min(idx, tabs.length - 1)];
+      activeTabId = nextTab.id;
+    }
+    persistTabs();
+    syncUIWithActiveTab();
+  }
+
+  function renameTab(tabId) {
+    const tab = tabs.find(t => t.id === tabId);
+    if (!tab) return;
+    const nextName = prompt("Nom de l'onglet :", tab.name);
+    if (nextName !== null && nextName.trim() !== '') {
+      tab.name = nextName.trim().slice(0, 30);
+      persistTabs();
+      renderTabsBar();
+    }
+  }
+
+  function switchTab(tabId) {
+    closeAllContextMenus();
+    activeTabId = tabId;
+    saveJSON(STORAGE_KEYS.ACTIVE_TAB, activeTabId);
+    syncUIWithActiveTab();
+  }
+
+  addTabBtn.addEventListener('click', addNewTab);
+
+  // --- Synchronisation complète de l'interface avec l'onglet actif ---
+  function syncUIWithActiveTab() {
+    const tab = getActiveTab();
+    renderTabsBar();
+
+    // Modes
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === tab.mode);
+    });
+
+    // Durée
+    durationInput.value = tab.duration;
+    durationVal.textContent = formatDurationLabel(tab.duration);
+
+    // État occupé (rotation, suspense, attente auto)
+    const isBusy = tab.isSpinning || tab.isSuspense || tab.isAutoWaiting;
+    spinBtn.disabled = isBusy || tab.items.length < 2;
+    shuffleBtn.disabled = isBusy || tab.items.length < 2;
+    doubleBtn.disabled = isBusy || tab.items.length === 0;
+    removeDuplicatesBtn.disabled = isBusy || tab.items.length < 2;
+    durationInput.disabled = isBusy;
+    itemInput.disabled = isBusy;
+    addBtn.disabled = isBusy;
+    clearActiveBtn.disabled = isBusy || tab.items.length === 0;
+    document.querySelectorAll('.mode-btn').forEach(b => b.disabled = isBusy);
+
+    // Bouton Stop en mode Classic auto
+    if (tab.mode === 'auto' && isBusy) {
+      stopAutoBtn.style.display = 'block';
+    } else {
+      stopAutoBtn.style.display = 'none';
+    }
+
+    // Temps restant (uniquement pendant la rotation pure, sans délai)
+    if (tab.isSpinning) {
+      remainingTimeDisplay.textContent = `Temps restant : ${formatRemainingTime(tab.remainingTime)}`;
+    } else {
+      remainingTimeDisplay.textContent = '';
+    }
+
+    // Overlay central sur la roue (ex: annonce élimination auto)
+    if (tab.isAutoWaiting && tab.autoStatusText) {
+      wheelStatusOverlay.textContent = tab.autoStatusText;
+      wheelStatusOverlay.className = 'wheel-status-overlay active auto-elim';
+    } else {
+      wheelStatusOverlay.className = 'wheel-status-overlay';
+      wheelStatusOverlay.textContent = '';
+    }
+
+    // Modale en attente sur cet onglet
+    if (tab.pendingModal) {
+      renderPendingModal(tab);
+    } else {
+      modal.classList.remove('active');
+    }
+
     renderActiveList();
-    
-    // MAJ UI
-    cancelNextWinBtn.style.display = 'block';
-    cancelNextWinBtn.disabled = false;
-    addNextWinBtn.disabled = true;
-    activateNextWinBtn.disabled = true;
+    drawWheel();
+  }
+
+  // --- Sélecteur de Mode ---
+  modeSelectorBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.mode-btn');
+    if (!btn || btn.disabled) return;
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
+
+    tab.mode = btn.dataset.mode;
+    persistTabs();
+    syncUIWithActiveTab();
   });
 
-  cancelNextWinBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    isNextWinActive = false;
-    saveData('wheel_next_win', false);
-    nextWinOverlay.classList.remove('active');
-    showToast("Mode 'Le prochain gagne' annulé.");
-    
-    // MAJ UI
-    cancelNextWinBtn.style.display = 'none';
-    cancelNextWinBtn.disabled = true;
-    addNextWinBtn.disabled = false;
-    activateNextWinBtn.disabled = false;
-  });
-
-  durationInput.addEventListener('input', (e) => {
-    const val = parseInt(e.target.value, 10);
-    durationVal.textContent = formatDurationText(val);
-    saveData('wheel_duration', val);
-  });
+  // --- Réglages Audio ---
+  tickVolInput.value = tickVolume * 100;
+  vicVolInput.value = victoryVolume * 100;
 
   function updateMuteUI() {
     if (isMuted) {
@@ -1190,39 +1466,60 @@
       testVicBtn.disabled = false;
     }
   }
+  updateMuteUI();
+
+  tickVolInput.addEventListener('input', (e) => {
+    tickVolume = e.target.value / 100;
+    saveAudioSettings();
+  });
+
+  vicVolInput.addEventListener('input', (e) => {
+    victoryVolume = e.target.value / 100;
+    victorySound.volume = victoryVolume;
+    saveAudioSettings();
+  });
+
+  testVicBtn.addEventListener('click', () => {
+    if (isMuted) return;
+    victorySound.volume = victoryVolume;
+    victorySound.currentTime = 0;
+    victorySound.play().catch(() => {});
+  });
 
   muteBtn.addEventListener('click', () => {
     isMuted = !isMuted;
-    saveData('wheel_muted', isMuted);
+    saveAudioSettings();
     updateMuteUI();
   });
 
-  function getPastelColor(hue) {
-    return `hsl(${hue}, 75%, 78%)`;
-  }
+  // --- Durée (5s à 69 minutes) ---
+  durationInput.addEventListener('input', (e) => {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
+    const val = parseInt(e.target.value, 10);
+    tab.duration = val;
+    durationVal.textContent = formatDurationLabel(val);
+    persistTabs();
+  });
 
-  function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
-    }
-    assignHarmoniousColors(array);
-  }
-
-  function checkAndCleanNextWin() {
-    const normalItems = items.filter(item => item.text.trim().toLowerCase() !== "le prochain gagne");
-    if (normalItems.length <= 2) {
-      const hasNextWin = items.some(item => item.text.trim().toLowerCase() === "le prochain gagne");
-      if (hasNextWin) {
-        items = normalItems;
-        assignHarmoniousColors(items);
-        saveState();
-        return true;
+  durationVal.addEventListener('click', () => {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
+    const input = prompt('Saisir la durée en secondes (5 à 4140s = 69 min) :', tab.duration);
+    if (input !== null) {
+      const parsed = parseInt(input.trim(), 10);
+      if (!isNaN(parsed) && parsed >= 5 && parsed <= MAX_DURATION_SECONDS) {
+        tab.duration = parsed;
+        durationInput.value = parsed;
+        durationVal.textContent = formatDurationLabel(parsed);
+        persistTabs();
+      } else {
+        showToast('Durée invalide (entre 5s et 4140s).');
       }
     }
-    return false;
-  }
+  });
 
+  // --- Géométrie & Dessin de la Roue ---
   function getSliceIndexAtAngle(pointerAngle, rotation, numItems) {
     const sliceAngle = TWO_PI / numItems;
     const normalizedRotation = ((rotation % TWO_PI) + TWO_PI) % TWO_PI;
@@ -1235,9 +1532,9 @@
     return (canvas.width / 2) - 8;
   }
 
-  function drawSliceOutline(index, sliceAngle, center, radius, color, lineWidth) {
+  function drawSliceOutline(rotation, index, sliceAngle, center, radius, color, lineWidth) {
     const innerRadius = 20;
-    const angle = currentRotation + index * sliceAngle;
+    const angle = rotation + index * sliceAngle;
     ctx.beginPath();
     ctx.arc(center, center, radius, angle, angle + sliceAngle, false);
     ctx.arc(center, center, innerRadius, angle + sliceAngle, angle, true);
@@ -1256,16 +1553,20 @@
     return truncated + '...';
   }
 
+  let selectedSliceIndex = null;
+
   function drawWheel() {
+    const tab = getActiveTab();
+    const items = tab.items;
     const numItems = items.length;
     const width = canvas.width;
     const height = canvas.height;
     const center = width / 2;
     const radius = center - 8;
     const innerRadius = 20;
-    
+
     ctx.clearRect(0, 0, width, height);
-    
+
     if (numItems === 0) {
       ctx.fillStyle = '#334155';
       ctx.beginPath();
@@ -1278,96 +1579,54 @@
       ctx.fillText('Aucune case sur la roue', center, center - innerRadius - 20);
       return;
     }
-    
+
     const sliceAngle = TWO_PI / numItems;
     const maxTextWidth = radius - innerRadius - 24;
 
     items.forEach((item, i) => {
-      const angle = currentRotation + i * sliceAngle;
-      const isNextWinSlice = item.text.trim().toLowerCase() === "le prochain gagne";
+      const angle = tab.currentRotation + i * sliceAngle;
 
       ctx.beginPath();
-      if (isNextWinSlice) {
-        ctx.fillStyle = '#d4af37';
-      } else {
-        ctx.fillStyle = getPastelColor(item.hue);
-      }
-      
+      ctx.fillStyle = getPastelColor(item.hue);
       ctx.arc(center, center, radius, angle, angle + sliceAngle, false);
       ctx.arc(center, center, innerRadius, angle + sliceAngle, angle, true);
       ctx.closePath();
       ctx.fill();
 
-      if (isNextWinSlice) {
-        ctx.save();
-        ctx.clip(); 
-        let seed = i * 997;
-        const now = Date.now();
-        for (let p = 0; p < 45; p++) {
-          seed = (seed * 9301 + 49297) % 233280;
-          const rnd1 = seed / 233280;
-          seed = (seed * 9301 + 49297) % 233280;
-          const rnd2 = seed / 233280;
-          
-          const dist = innerRadius + rnd1 * (radius - innerRadius);
-          const subAngle = angle + rnd2 * sliceAngle;
-          const px = center + Math.cos(subAngle) * dist;
-          const py = center + Math.sin(subAngle) * dist;
-          
-          const sparkleAlpha = 0.2 + 0.5 * Math.abs(Math.sin((now / 250) + (p * 1.5)));
-          ctx.fillStyle = `rgba(255, 255, 255, ${sparkleAlpha})`;
-          ctx.fillRect(px, py, 2, 2);
-        }
-        ctx.restore();
-      }
-      
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 2;
       ctx.stroke();
-      
+
       ctx.save();
       ctx.translate(center, center);
       ctx.rotate(angle + sliceAngle / 2);
       ctx.textAlign = 'right';
-      
-      if (isNextWinSlice) {
-        const fontSize = Math.max(12, Math.min(20, 330 / numItems));
-        ctx.font = `900 ${fontSize}px system-ui`;
-        const now = Date.now();
-        const textAlpha = 0.425 + 0.325 * Math.sin(now / 300);
-        ctx.fillStyle = `rgba(0, 0, 0, ${textAlpha})`;
-        ctx.shadowColor = 'transparent';
-        const text = truncateTextToWidth(item.text, maxTextWidth);
-        ctx.fillText(text, radius - 18, 6);
-      } else {
-        ctx.fillStyle = '#000000';
-        ctx.shadowColor = 'transparent';
-        const fontSize = Math.max(12, Math.min(18, 330 / numItems));
-        ctx.font = `600 ${fontSize}px system-ui`;
-        const text = truncateTextToWidth(item.text, maxTextWidth);
-        ctx.fillText(text, radius - 18, 6);
-      }
-      
+      ctx.fillStyle = '#000000';
+      const fontSize = Math.max(12, Math.min(18, 330 / numItems));
+      ctx.font = `600 ${fontSize}px system-ui`;
+      const text = truncateTextToWidth(item.text, maxTextWidth);
+      ctx.fillText(text, radius - 18, 6);
       ctx.restore();
     });
 
     if (selectedSliceIndex !== null && items[selectedSliceIndex]) {
-      drawSliceOutline(selectedSliceIndex, sliceAngle, center, radius, '#38bdf8', 5);
+      drawSliceOutline(tab.currentRotation, selectedSliceIndex, sliceAngle, center, radius, '#38bdf8', 5);
     }
 
-    if (isSuspense && winningIndex !== null && items[winningIndex]) {
-      drawSliceOutline(winningIndex, sliceAngle, center, radius, '#ef4444', 5);
+    if ((tab.isSuspense || tab.isAutoWaiting) && tab.winningIndex !== null && items[tab.winningIndex]) {
+      drawSliceOutline(tab.currentRotation, tab.winningIndex, sliceAngle, center, radius, '#ef4444', 5);
     }
   }
 
-  setInterval(() => {
-    if (items.some(i => i.text.trim().toLowerCase() === "le prochain gagne") || isSuspense || isSpinning) {
-      drawWheel();
-    }
-  }, 50);
+  // --- Rotation Manuelle à la souris ---
+  let isDraggingWheel = false;
+  let startMouseAngle = 0;
+  let startRotation = 0;
+  let lastDragAngle = 0;
 
   canvas.addEventListener('mousedown', (e) => {
-    if (isSpinning || isSuspense || items.length === 0) return;
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length === 0) return;
     if (e.button !== 0) return;
 
     const rect = canvas.getBoundingClientRect();
@@ -1375,76 +1634,89 @@
     const y = e.clientY - rect.top - (canvas.height / 2);
     const distanceFromCenter = Math.sqrt(x * x + y * y);
     const radius = getWheelHitRadius();
-    const innerRadius = 20;
 
-    if (distanceFromCenter <= radius && distanceFromCenter >= innerRadius) {
+    if (distanceFromCenter <= radius && distanceFromCenter >= 20) {
       isDraggingWheel = true;
       startMouseAngle = Math.atan2(y, x);
       lastDragAngle = startMouseAngle;
-      startRotation = currentRotation;
+      startRotation = tab.currentRotation;
       closeAllContextMenus();
     }
   });
 
   window.addEventListener('mousemove', (e) => {
     if (!isDraggingWheel) return;
+    const tab = getActiveTab();
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left - (canvas.width / 2);
     const y = e.clientY - rect.top - (canvas.height / 2);
     const currentMouseAngle = Math.atan2(y, x);
-    
+
     let deltaAngle = currentMouseAngle - lastDragAngle;
     if (deltaAngle > Math.PI) deltaAngle -= TWO_PI;
     else if (deltaAngle < -Math.PI) deltaAngle += TWO_PI;
 
     const deltaDeg = (deltaAngle * 180) / Math.PI;
-    totalDeltaDegrees += deltaDeg;
-    saveData('wheel_total_degrees', totalDeltaDegrees);
-    updateStatsUI();
+    globalStats.totalDeltaDegrees += deltaDeg;
+    persistGlobalStats();
 
     lastDragAngle = currentMouseAngle;
-
-    let angleDiff = currentMouseAngle - startMouseAngle;
-    currentRotation = startRotation + angleDiff;
+    tab.currentRotation = startRotation + (currentMouseAngle - startMouseAngle);
     drawWheel();
   });
 
   window.addEventListener('mouseup', () => {
     if (isDraggingWheel) {
       isDraggingWheel = false;
+      persistTabs();
     }
   });
 
+  // --- Menus Contextuels (Roue, Liste droite, Onglets) ---
+  let selectedActiveKey = null;
+  let selectedActiveOriginalText = null;
+  let contextTabId = null;
+
+  function closeAllContextMenus() {
+    contextMenu.classList.remove('active');
+    activeContextMenu.classList.remove('active');
+    tabContextMenu.classList.remove('active');
+    selectedSliceIndex = null;
+    selectedActiveKey = null;
+    selectedActiveOriginalText = null;
+    contextTabId = null;
+    drawWheel();
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!contextMenu.contains(e.target) && !activeContextMenu.contains(e.target) && !tabContextMenu.contains(e.target)) {
+      closeAllContextMenus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllContextMenus();
+  });
+
+  // Clic droit sur la roue
   canvas.addEventListener('contextmenu', (e) => {
     e.preventDefault();
-    if (isSpinning || isSuspense || items.length === 0) return;
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length === 0) return;
+
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left - (canvas.width / 2);
     const y = e.clientY - rect.top - (canvas.height / 2);
-    const distanceFromCenter = Math.sqrt(x * x + y * y);
-    const radius = getWheelHitRadius();
-    const innerRadius = 20;
-    
-    if (distanceFromCenter > radius || distanceFromCenter < innerRadius) {
+    const dist = Math.sqrt(x * x + y * y);
+
+    if (dist > getWheelHitRadius() || dist < 20) {
       closeAllContextMenus();
       return;
     }
-    
+
     closeAllContextMenus();
-    
     const angle = Math.atan2(y, x);
-    selectedSliceIndex = getSliceIndexAtAngle(angle, currentRotation, items.length);
-    
-    const clickedItem = items[selectedSliceIndex];
-    if (clickedItem && clickedItem.text.trim().toLowerCase() === "le prochain gagne") {
-      ctxEdit.classList.add('disabled');
-      ctxImdb.classList.add('disabled');
-      ctxTmdb.classList.add('disabled');
-    } else {
-      ctxEdit.classList.remove('disabled');
-      ctxImdb.classList.remove('disabled');
-      ctxTmdb.classList.remove('disabled');
-    }
+    selectedSliceIndex = getSliceIndexAtAngle(angle, tab.currentRotation, tab.items.length);
 
     drawWheel();
     contextMenu.style.top = `${e.clientY}px`;
@@ -1452,343 +1724,213 @@
     contextMenu.classList.add('active');
   });
 
-  historyList.addEventListener('contextmenu', (e) => {
-    const li = e.target.closest('li');
-    if (!li || isSpinning || isSuspense) return;
-    e.preventDefault();
-    
+  document.getElementById('ctxDuplicate').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const index = selectedSliceIndex;
     closeAllContextMenus();
-    
-    selectedHistoryIndex = parseInt(li.dataset.index, 10);
-    
-    historyContextMenu.style.top = `${e.clientY}px`;
-    historyContextMenu.style.left = `${e.clientX}px`;
-    historyContextMenu.classList.add('active');
+    if (index === null || !tab.items[index]) return;
+    if (tab.items.length >= MAX_ITEMS_PER_WHEEL) {
+      showToast('Limite de 100 cases atteinte.');
+      return;
+    }
+    tab.items.push({ id: Date.now() + Math.random(), text: tab.items[index].text });
+    assignHarmoniousColors(tab.items);
+    persistTabs();
+    syncUIWithActiveTab();
   });
 
+  document.getElementById('ctxImdb').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const index = selectedSliceIndex;
+    closeAllContextMenus();
+    if (index === null || !tab.items[index]) return;
+    window.open('https://www.imdb.com/fr/find/?q=' + encodeURIComponent(tab.items[index].text), '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('ctxTmdb').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const index = selectedSliceIndex;
+    closeAllContextMenus();
+    if (index === null || !tab.items[index]) return;
+    window.open('https://www.themoviedb.org/search?language=fr&query=' + encodeURIComponent(tab.items[index].text), '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('ctxEdit').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const index = selectedSliceIndex;
+    closeAllContextMenus();
+    if (index === null || !tab.items[index]) return;
+    const currentText = tab.items[index].text;
+    const currentKey = currentText.trim().toLowerCase();
+    const newText = prompt('Modifier le nom de la case :', currentText);
+    if (newText !== null && newText.trim() !== '') {
+      const trimmed = newText.trim();
+      tab.items.forEach(item => {
+        if (item.text.trim().toLowerCase() === currentKey) item.text = trimmed;
+      });
+      persistTabs();
+      syncUIWithActiveTab();
+    }
+  });
+
+  document.getElementById('ctxDelete').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const index = selectedSliceIndex;
+    closeAllContextMenus();
+    if (index === null || !tab.items[index]) return;
+    tab.items.splice(index, 1);
+    assignHarmoniousColors(tab.items);
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  document.getElementById('ctxClearAll').addEventListener('click', () => {
+    const tab = getActiveTab();
+    closeAllContextMenus();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
+    tab.items = [];
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  // Clic droit sur la liste de droite
   activeList.addEventListener('contextmenu', (e) => {
     const li = e.target.closest('li');
-    if (!li || isSpinning || isSuspense) return;
+    const tab = getActiveTab();
+    if (!li || tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
     e.preventDefault();
-    
     closeAllContextMenus();
-    
+
     selectedActiveKey = li.dataset.key;
     selectedActiveOriginalText = li.dataset.text;
+    const count = tab.items.filter(it => it.text.trim().toLowerCase() === selectedActiveKey).length;
 
-    const count = items.filter(it => it.text.trim().toLowerCase() === selectedActiveKey).length;
-    
-    if (selectedActiveKey === "le prochain gagne") {
-      aCtxEdit.classList.add('disabled');
-      aCtxImdb.classList.add('disabled');
-      aCtxTmdb.classList.add('disabled');
-    } else {
-      aCtxEdit.classList.remove('disabled');
-      aCtxImdb.classList.remove('disabled');
-      aCtxTmdb.classList.remove('disabled');
-    }
-
-    if (count <= 1) {
-      aCtxDeleteAll.classList.add('disabled');
-    } else {
-      aCtxDeleteAll.classList.remove('disabled');
-    }
+    const delAllEl = document.getElementById('aCtxDeleteAll');
+    if (count <= 1) delAllEl.classList.add('disabled');
+    else delAllEl.classList.remove('disabled');
 
     activeContextMenu.style.top = `${e.clientY}px`;
     activeContextMenu.style.left = `${e.clientX}px`;
     activeContextMenu.classList.add('active');
   });
 
-  function closeAllContextMenus() {
-    contextMenu.classList.remove('active');
-    historyContextMenu.classList.remove('active');
-    activeContextMenu.classList.remove('active');
-    selectedSliceIndex = null;
-    selectedHistoryIndex = null;
-    selectedActiveKey = null;
-    selectedActiveOriginalText = null;
-    drawWheel();
-  }
-  
-  document.addEventListener('click', (e) => {
-    if (!contextMenu.contains(e.target) && !historyContextMenu.contains(e.target) && !activeContextMenu.contains(e.target)) {
-      closeAllContextMenus();
-    }
-  });
-  
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllContextMenus();
-  });
-
-  ctxEdit.addEventListener('click', () => {
-    const index = selectedSliceIndex;
-    closeAllContextMenus();
-    if (index === null || !items[index]) return;
-    if (items[index].text.trim().toLowerCase() === "le prochain gagne") return;
-    
-    const currentText = items[index].text;
-    const currentKey = currentText.trim().toLowerCase();
-    const newText = prompt('Modifier le nom de la case :', currentText);
-    if (newText !== null && newText.trim() !== '') {
-      const trimmed = newText.trim();
-      items.forEach(item => {
-        if (item.text.trim().toLowerCase() === currentKey) {
-          item.text = trimmed;
-        }
-      });
-      const histItem = historyItems.find(h => h.text.trim().toLowerCase() === currentKey);
-      if (histItem) histItem.text = trimmed;
-      historyItems = filterUniqueHistory(historyItems);
-      saveState();
-      renderActiveList();
-      renderHistoryList();
-    }
-  });
-
-  ctxDuplicate.addEventListener('click', () => {
-    const index = selectedSliceIndex;
-    closeAllContextMenus();
-    if (index === null || !items[index]) return;
-    if (items.length >= 100) {
-      showToast("Faut pas abuser des bonnes choses");
-      return;
-    }
-    const original = items[index];
-    items.push({
-      id: Date.now() + Math.random(),
-      text: original.text,
-      date: original.date
-    });
-    assignHarmoniousColors(items);
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
-
-  ctxImdb.addEventListener('click', () => {
-    const index = selectedSliceIndex;
-    closeAllContextMenus();
-    if (index === null || !items[index]) return;
-    if (items[index].text.trim().toLowerCase() === "le prochain gagne") return;
-    window.open('https://www.imdb.com/fr/find/?q=' + encodeURIComponent(items[index].text), '_blank', 'noopener,noreferrer');
-  });
-
-  ctxTmdb.addEventListener('click', () => {
-    const index = selectedSliceIndex;
-    closeAllContextMenus();
-    if (index === null || !items[index]) return;
-    if (items[index].text.trim().toLowerCase() === "le prochain gagne") return;
-    window.open('https://www.themoviedb.org/search?language=fr&query=' + encodeURIComponent(items[index].text), '_blank', 'noopener,noreferrer');
-  });
-
-  ctxDelete.addEventListener('click', () => {
-    const index = selectedSliceIndex;
-    closeAllContextMenus();
-    if (index === null || !items[index]) return;
-    items.splice(index, 1);
-    assignHarmoniousColors(items);
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
-
-  hCtxAdd.addEventListener('click', () => {
-    const index = selectedHistoryIndex;
-    closeAllContextMenus();
-    if (index === null || !historyItems[index]) return;
-    addItem(historyItems[index].text);
-  });
-
-  hCtxEdit.addEventListener('click', () => {
-    const index = selectedHistoryIndex;
-    closeAllContextMenus();
-    if (index === null || !historyItems[index]) return;
-    
-    const currentText = historyItems[index].text;
-    const currentKey = currentText.trim().toLowerCase();
-    const newText = prompt('Modifier le nom de la case (s\'appliquera aussi à la roue) :', currentText);
-    
-    if (newText !== null && newText.trim() !== '') {
-      const trimmed = newText.trim();
-      historyItems[index].text = trimmed;
-      items.forEach(item => {
-        if (item.text.trim().toLowerCase() === currentKey) {
-          item.text = trimmed;
-        }
-      });
-      
-      historyItems = filterUniqueHistory(historyItems);
-      saveState();
-      renderActiveList();
-      renderHistoryList();
-    }
-  });
-
-  hCtxImdb.addEventListener('click', () => {
-    const index = selectedHistoryIndex;
-    closeAllContextMenus();
-    if (index === null || !historyItems[index]) return;
-    window.open('https://www.imdb.com/fr/find/?q=' + encodeURIComponent(historyItems[index].text), '_blank', 'noopener,noreferrer');
-  });
-
-  hCtxTmdb.addEventListener('click', () => {
-    const index = selectedHistoryIndex;
-    closeAllContextMenus();
-    if (index === null || !historyItems[index]) return;
-    window.open('https://www.themoviedb.org/search?language=fr&query=' + encodeURIComponent(historyItems[index].text), '_blank', 'noopener,noreferrer');
-  });
-
-  hCtxDelete.addEventListener('click', () => {
-    const index = selectedHistoryIndex;
-    closeAllContextMenus();
-    if (index === null || !historyItems[index]) return;
-    
-    const textToRemove = historyItems[index].text.trim().toLowerCase();
-    historyItems.splice(index, 1);
-    items = items.filter(it => it.text.trim().toLowerCase() !== textToRemove);
-    assignHarmoniousColors(items);
-    
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
-
-  aCtxEdit.addEventListener('click', () => {
-    const key = selectedActiveKey;
-    const currentText = selectedActiveOriginalText;
-    closeAllContextMenus();
-    if (!key || key === "le prochain gagne") return;
-    
-    const newText = prompt('Modifier le nom de la case :', currentText);
-    if (newText !== null && newText.trim() !== '') {
-      const trimmed = newText.trim();
-      items.forEach(item => {
-        if (item.text.trim().toLowerCase() === key) {
-          item.text = trimmed;
-        }
-      });
-      const histItem = historyItems.find(h => h.text.trim().toLowerCase() === key);
-      if (histItem) histItem.text = trimmed;
-      historyItems = filterUniqueHistory(historyItems);
-      saveState();
-      renderActiveList();
-      renderHistoryList();
-    }
-  });
-
-  aCtxDuplicate.addEventListener('click', () => {
+  document.getElementById('aCtxDuplicate').addEventListener('click', () => {
+    const tab = getActiveTab();
     const key = selectedActiveKey;
     closeAllContextMenus();
     if (!key) return;
-    if (items.length >= 100) {
-      showToast("Faut pas abuser des bonnes choses");
+    if (tab.items.length >= MAX_ITEMS_PER_WHEEL) {
+      showToast('Limite de 100 cases atteinte.');
       return;
     }
-    const originalItem = items.find(it => it.text.trim().toLowerCase() === key);
-    if (originalItem) {
-      items.push({
-        id: Date.now() + Math.random(),
-        text: originalItem.text,
-        date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
-      });
-      assignHarmoniousColors(items);
-      saveState();
-      renderActiveList();
-      renderHistoryList();
+    const orig = tab.items.find(it => it.text.trim().toLowerCase() === key);
+    if (orig) {
+      tab.items.push({ id: Date.now() + Math.random(), text: orig.text });
+      assignHarmoniousColors(tab.items);
+      persistTabs();
+      syncUIWithActiveTab();
     }
   });
 
-  aCtxImdb.addEventListener('click', () => {
+  document.getElementById('aCtxImdb').addEventListener('click', () => {
     const text = selectedActiveOriginalText;
     closeAllContextMenus();
-    if (!text || text.trim().toLowerCase() === "le prochain gagne") return;
+    if (!text) return;
     window.open('https://www.imdb.com/fr/find/?q=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
   });
 
-  aCtxTmdb.addEventListener('click', () => {
+  document.getElementById('aCtxTmdb').addEventListener('click', () => {
     const text = selectedActiveOriginalText;
     closeAllContextMenus();
-    if (!text || text.trim().toLowerCase() === "le prochain gagne") return;
+    if (!text) return;
     window.open('https://www.themoviedb.org/search?language=fr&query=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
   });
 
-  aCtxDelete.addEventListener('click', () => {
+  document.getElementById('aCtxEdit').addEventListener('click', () => {
+    const tab = getActiveTab();
     const key = selectedActiveKey;
+    const currentText = selectedActiveOriginalText;
     closeAllContextMenus();
     if (!key) return;
-    removeOneActiveItem(key);
-  });
-
-  aCtxDeleteAll.addEventListener('click', () => {
-    const key = selectedActiveKey;
-    closeAllContextMenus();
-    if (!key) return;
-    
-    items = items.filter(it => it.text.trim().toLowerCase() !== key);
-    assignHarmoniousColors(items);
-    
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
-
-  function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
-  async function spin() {
-    checkAndCleanNextWin();
-    if (isSpinning || isSuspense || items.length < 2) return;
-
-    isTwoItemsDuel = (items.length === 2);
-
-    totalSpins++;
-    saveData('wheel_total_spins', totalSpins);
-    updateStatsUI();
-
-    spinBtn.disabled = true;
-    shuffleBtn.disabled = true;
-    doubleBtn.disabled = true;
-    removeDuplicatesBtn.disabled = true;
-    durationInput.disabled = true;
-    itemInput.disabled = true;
-    addBtn.disabled = true;
-    addNextWinBtn.disabled = true;
-    activateNextWinBtn.disabled = true;
-    cancelNextWinBtn.disabled = true;
-    clearActiveBtn.disabled = true;
-
-    shuffleArray(items);
-    saveState();
-    renderActiveList();
-    await wait(100);
-
-    shuffleArray(items);
-    saveState();
-    renderActiveList();
-    await wait(100);
-
-    shuffleArray(items);
-    saveState();
-    renderActiveList();
-    await wait(500);
-
-    isSpinning = true;
-
-    let baseDuration = parseInt(durationInput.value, 10);
-    if (isNextWinActive) {
-      baseDuration += 5;
+    const newText = prompt('Modifier le nom de la case :', currentText);
+    if (newText !== null && newText.trim() !== '') {
+      const trimmed = newText.trim();
+      tab.items.forEach(item => {
+        if (item.text.trim().toLowerCase() === key) item.text = trimmed;
+      });
+      persistTabs();
+      syncUIWithActiveTab();
     }
-    
-    const T = baseDuration;
+  });
+
+  document.getElementById('aCtxDelete').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const key = selectedActiveKey;
+    closeAllContextMenus();
+    if (!key) return;
+    const idx = tab.items.findIndex(it => it.text.trim().toLowerCase() === key);
+    if (idx !== -1) {
+      tab.items.splice(idx, 1);
+      assignHarmoniousColors(tab.items);
+      persistTabs();
+      syncUIWithActiveTab();
+    }
+  });
+
+  document.getElementById('aCtxDeleteAll').addEventListener('click', () => {
+    const tab = getActiveTab();
+    const key = selectedActiveKey;
+    closeAllContextMenus();
+    if (!key) return;
+    tab.items = tab.items.filter(it => it.text.trim().toLowerCase() !== key);
+    assignHarmoniousColors(tab.items);
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  document.getElementById('aCtxClearWheel').addEventListener('click', () => {
+    const tab = getActiveTab();
+    closeAllContextMenus();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
+    tab.items = [];
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  // Clic droit sur un onglet
+  document.getElementById('tCtxRename').addEventListener('click', () => {
+    const id = contextTabId;
+    closeAllContextMenus();
+    if (id) renameTab(id);
+  });
+
+  document.getElementById('tCtxDelete').addEventListener('click', () => {
+    const id = contextTabId;
+    closeAllContextMenus();
+    if (id) deleteTab(id);
+  });
+
+  // --- Moteur de rotation multi-roues (1 boucle unifiée pour tous les onglets) ---
+  function startSpinForTab(tab) {
+    if (tab.isSpinning || tab.isSuspense || tab.items.length < 2) return;
+
+    // On ne mélange PAS la roue au lancement
+    tab.isTwoItemsDuel = (tab.items.length === 2);
+    tab.isAutoWaiting = false;
+    tab.autoStatusText = '';
+    tab.pendingModal = null;
+
+    globalStats.totalSpins++;
+    persistGlobalStats();
+
+    const T = tab.duration;
     const omega = 10;
-    
     const t_acc = Math.min(1.0, T * 0.2);
-    const t_dec = Math.min(3.0, T * 0.5);
+    const t_dec = Math.min(3.5, T * 0.5);
     const t_const = Math.max(0, T - t_acc - t_dec);
 
     const randomTargetAngle = Math.random() * TWO_PI;
-    const startAngle = currentRotation;
+    const startAngle = tab.currentRotation;
 
     const theta_acc = 0.5 * omega * t_acc;
     const theta_const = omega * t_const;
@@ -1802,164 +1944,288 @@
     const totalRotationAngle = theta_nominal + deltaTarget;
     const scaleFactor = totalRotationAngle / theta_nominal;
 
-    const w = omega * scaleFactor;
-    const d_acc = theta_acc * scaleFactor;
-    const d_const = theta_const * scaleFactor;
+    tab.spinAnim = {
+      startTime: performance.now(),
+      T,
+      t_acc,
+      t_const,
+      t_dec,
+      startAngle,
+      lastAnimRotation: startAngle,
+      totalRotationAngle,
+      w: omega * scaleFactor,
+      d_acc: theta_acc * scaleFactor,
+      d_const: theta_const * scaleFactor
+    };
 
-    const startTime = performance.now();
-    let lastAnimRotation = startAngle;
-    lastSliceIndex = -1;
+    tab.isSpinning = true;
+    tab.remainingTime = T;
+    tab.lastSliceIndex = -1;
+    tab.winningIndex = null;
 
-    function animate(currentTime) {
-      const elapsed = (currentTime - startTime) / 1000;
-      let angleOffset = 0;
-
-      if (elapsed < t_acc) {
-        angleOffset = 0.5 * (w / t_acc) * Math.pow(elapsed, 2);
-      } else if (elapsed < t_acc + t_const) {
-        const t_c = elapsed - t_acc;
-        angleOffset = d_acc + (w * t_c);
-      } else if (elapsed < T) {
-        const t_d = elapsed - t_acc - t_const;
-        const progressD = Math.min(t_d / t_dec, 1);
-        const easeOutFactor = 1 - Math.pow(1 - progressD, 2.5);
-        angleOffset = d_acc + d_const + ((totalRotationAngle - d_acc - d_const) * easeOutFactor);
-      } else {
-        angleOffset = totalRotationAngle;
-      }
-
-      const targetRotationNow = startAngle + angleOffset;
-      const frameDeltaDeg = ((targetRotationNow - lastAnimRotation) * 180) / Math.PI;
-      
-      totalDeltaDegrees += frameDeltaDeg;
-      saveData('wheel_total_degrees', totalDeltaDegrees);
-      updateStatsUI();
-
-      currentRotation = targetRotationNow;
-      lastAnimRotation = currentRotation;
-
-      const currentSlice = getSliceIndexAtAngle(0, currentRotation, items.length);
-      
-      if (currentSlice !== lastSliceIndex) {
-        playTickSound();
-        lastSliceIndex = currentSlice;
-      }
-      drawWheel();
-      
-      if (elapsed < T) {
-        requestAnimationFrame(animate);
-      } else {
-        winningIndex = getSliceIndexAtAngle(0, currentRotation, items.length);
-
-        isSpinning = false;
-        isSuspense = true;
-        drawWheel();
-
-        setTimeout(() => {
-          isSuspense = false;
-          spinBtn.disabled = false;
-          shuffleBtn.disabled = false;
-          doubleBtn.disabled = false;
-          removeDuplicatesBtn.disabled = false;
-          durationInput.disabled = false;
-          itemInput.disabled = false;
-          addBtn.disabled = false;
-          
-          if (isNextWinActive) {
-            cancelNextWinBtn.disabled = false;
-            activateNextWinBtn.disabled = true;
-            addNextWinBtn.disabled = true;
-          } else {
-            cancelNextWinBtn.disabled = true;
-            activateNextWinBtn.disabled = false;
-            addNextWinBtn.disabled = false;
-          }
-          
-          clearActiveBtn.disabled = false;
-          determineWinner();
-        }, 1200);
-      }
+    if (tab.id === activeTabId) {
+      syncUIWithActiveTab();
+    } else {
+      renderTabsBar();
     }
-    requestAnimationFrame(animate);
   }
 
-  function determineWinner() {
-    const numItems = items.length;
-    if (numItems === 0 || winningIndex === null) return;
-    
-    const winnerText = items[winningIndex].text;
+  function globalAnimationLoop(now) {
+    let anyStatsChanged = false;
+    const activeTab = getActiveTab();
 
-    if (winnerText.trim().toLowerCase() === "le prochain gagne") {
-      isNextWinActive = true;
-      saveData('wheel_next_win', true);
-      nextWinOverlay.classList.add('active');
-      cancelNextWinBtn.style.display = 'block'; 
-      cancelNextWinBtn.disabled = false; 
-      addNextWinBtn.disabled = true; 
-      activateNextWinBtn.disabled = true;
-      showToast("Le prochain gagne est activé !");
-      
-      items = items.filter(item => item.text.trim().toLowerCase() !== "le prochain gagne");
-      assignHarmoniousColors(items);
-      saveState();
-      renderActiveList();
-      winningIndex = null;
+    tabs.forEach(tab => {
+      if (!tab.isSpinning || !tab.spinAnim) return;
+
+      const a = tab.spinAnim;
+      const elapsed = (now - a.startTime) / 1000;
+      let angleOffset = 0;
+
+      if (elapsed < a.t_acc) {
+        angleOffset = 0.5 * (a.w / a.t_acc) * Math.pow(elapsed, 2);
+      } else if (elapsed < a.t_acc + a.t_const) {
+        const t_c = elapsed - a.t_acc;
+        angleOffset = a.d_acc + (a.w * t_c);
+      } else if (elapsed < a.T) {
+        const t_d = elapsed - a.t_acc - a.t_const;
+        const progressD = Math.min(t_d / a.t_dec, 1);
+        const easeOutFactor = 1 - Math.pow(1 - progressD, 2.5);
+        angleOffset = a.d_acc + a.d_const + ((a.totalRotationAngle - a.d_acc - a.d_const) * easeOutFactor);
+      } else {
+        angleOffset = a.totalRotationAngle;
+      }
+
+      const targetRotationNow = a.startAngle + angleOffset;
+      const frameDeltaDeg = ((targetRotationNow - a.lastAnimRotation) * 180) / Math.PI;
+      if (frameDeltaDeg !== 0) {
+        globalStats.totalDeltaDegrees += frameDeltaDeg;
+        anyStatsChanged = true;
+      }
+
+      tab.currentRotation = targetRotationNow;
+      a.lastAnimRotation = targetRotationNow;
+      tab.remainingTime = Math.max(0, a.T - elapsed);
+
+      const currentSlice = getSliceIndexAtAngle(0, tab.currentRotation, tab.items.length);
+      if (currentSlice !== tab.lastSliceIndex) {
+        if (tab.id === activeTab.id) {
+          playTickSound();
+        }
+        tab.lastSliceIndex = currentSlice;
+      }
+
+      if (tab.id === activeTab.id) {
+        remainingTimeDisplay.textContent = `Temps restant : ${formatRemainingTime(tab.remainingTime)}`;
+        drawWheel();
+      }
+
+      if (elapsed >= a.T) {
+        tab.isSpinning = false;
+        tab.spinAnim = null;
+        tab.remainingTime = 0;
+        tab.winningIndex = getSliceIndexAtAngle(0, tab.currentRotation, tab.items.length);
+        tab.isSuspense = true;
+        persistTabs();
+
+        if (tab.id === activeTab.id) {
+          remainingTimeDisplay.textContent = '';
+          drawWheel();
+        }
+
+        tab.suspenseTimerId = setTimeout(() => {
+          tab.suspenseTimerId = null;
+          tab.isSuspense = false;
+          resolveSpinOutcome(tab);
+        }, 1200);
+      }
+    });
+
+    if (anyStatsChanged) {
+      persistGlobalStats();
+    }
+
+    requestAnimationFrame(globalAnimationLoop);
+  }
+  requestAnimationFrame(globalAnimationLoop);
+
+  // --- Résolution selon le Mode de jeu ---
+  function resolveSpinOutcome(tab) {
+    if (tab.items.length === 0 || tab.winningIndex === null || !tab.items[tab.winningIndex]) {
+      if (tab.id === activeTabId) syncUIWithActiveTab();
+      else renderTabsBar();
       return;
     }
 
-    if (isTwoItemsDuel || isNextWinActive) {
-      if (isNextWinActive) {
-        isNextWinActive = false;
-        saveData('wheel_next_win', false);
-        nextWinOverlay.classList.remove('active');
-        cancelNextWinBtn.style.display = 'none';
-        cancelNextWinBtn.disabled = true;
-        addNextWinBtn.disabled = false;
-        activateNextWinBtn.disabled = false;
+    const winnerItem = tab.items[tab.winningIndex];
+    const winnerText = winnerItem.text;
+    const isDirectVictory =
+      tab.mode === 'next_win' ||
+      tab.isTwoItemsDuel ||
+      tab.items.length <= 2;
+
+    if (isDirectVictory) {
+      tab.pendingModal = {
+        type: 'victory',
+        winnerText: winnerText
+      };
+      if (tab.id === activeTabId) {
+        triggerConfetti();
+        playVictorySound();
+        syncUIWithActiveTab();
+      } else {
+        renderTabsBar();
+      }
+      return;
+    }
+
+    if (tab.mode === 'classic') {
+      tab.pendingModal = {
+        type: 'classic',
+        winnerText: winnerText,
+        winningIndex: tab.winningIndex
+      };
+      if (tab.id === activeTabId) syncUIWithActiveTab();
+      else renderTabsBar();
+      return;
+    }
+
+    if (tab.mode === 'auto') {
+      // Élimine automatiquement la case et attend 3 secondes avant de relancer
+      tab.items.splice(tab.winningIndex, 1);
+      assignHarmoniousColors(tab.items);
+      tab.winningIndex = null;
+      tab.isAutoWaiting = true;
+      tab.autoStatusText = `Éliminé : ${winnerText} (relance dans 3s...)`;
+      persistTabs();
+
+      if (tab.id === activeTabId) {
+        showToast(`Case éliminée : ${winnerText}`);
+        syncUIWithActiveTab();
+      } else {
+        renderTabsBar();
       }
 
-      modalTitle.textContent = "🎉 Victoire !";
-      winnerResult.innerHTML = `<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal; display: block; margin-bottom: 8px;">Le gagnant est :</span>${winnerText}`;
+      tab.autoTimerId = setTimeout(() => {
+        tab.autoTimerId = null;
+        tab.isAutoWaiting = false;
+        tab.autoStatusText = '';
+        if (tab.items.length >= 2) {
+          startSpinForTab(tab);
+        } else if (tab.id === activeTabId) {
+          syncUIWithActiveTab();
+        } else {
+          renderTabsBar();
+        }
+      }, 3000);
+      return;
+    }
+
+    if (tab.mode === 'sniper') {
+      tab.pendingModal = {
+        type: 'sniper',
+        sniperText: winnerText,
+        sniperIndex: tab.winningIndex
+      };
+      if (tab.id === activeTabId) syncUIWithActiveTab();
+      else renderTabsBar();
+    }
+  }
+
+  // --- Affichage des Modales (Victoire / Classic / Sniper) ---
+  function renderPendingModal(tab) {
+    const pm = tab.pendingModal;
+    if (!pm) {
+      modal.classList.remove('active');
+      return;
+    }
+
+    sniperTargetsContainer.style.display = 'none';
+    sniperTargetsContainer.innerHTML = '';
+
+    if (pm.type === 'victory') {
+      modalTitle.textContent = '🎉 Victoire !';
+      winnerResult.innerHTML = `<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal; display: block; margin-bottom: 8px;">Le gagnant est :</span>${escapeHTML(pm.winnerText)}`;
       modalSubtitle.style.display = 'none';
-      
       modalActions.innerHTML = `
         <button class="btn-secondary" id="imdbVicBtn" style="flex: 0 0 60px; color: #fbbf24; font-weight: 800; font-style: italic; font-size: 1.1rem; padding: 10px 0;" title="Rechercher sur IMDB">i</button>
         <button class="btn-secondary" id="tmdbVicBtn" style="flex: 0 0 60px; color: #38bdf8; font-weight: 800; font-style: italic; font-size: 1.1rem; padding: 10px 0;" title="Rechercher sur TMDB">t</button>
         <button class="btn-secondary" id="closeVictoryBtn" style="flex: 1;">Fermer</button>
       `;
-      
+
       document.getElementById('imdbVicBtn').addEventListener('click', () => {
-        window.open('https://www.imdb.com/fr/find/?q=' + encodeURIComponent(winnerText), '_blank', 'noopener,noreferrer');
+        window.open('https://www.imdb.com/fr/find/?q=' + encodeURIComponent(pm.winnerText), '_blank', 'noopener,noreferrer');
       });
-
       document.getElementById('tmdbVicBtn').addEventListener('click', () => {
-        window.open('https://www.themoviedb.org/search?language=fr&query=' + encodeURIComponent(winnerText), '_blank', 'noopener,noreferrer');
+        window.open('https://www.themoviedb.org/search?language=fr&query=' + encodeURIComponent(pm.winnerText), '_blank', 'noopener,noreferrer');
       });
-
-      const closeVicBtn = document.getElementById('closeVictoryBtn');
-      closeVicBtn.addEventListener('click', () => modal.classList.remove('active'));
-
-      triggerConfetti();
-      playVictorySound();
-    } else {
-      modalTitle.textContent = "Résultat !";
-      winnerResult.textContent = winnerText;
+      document.getElementById('closeVictoryBtn').addEventListener('click', () => {
+        tab.pendingModal = null;
+        modal.classList.remove('active');
+      });
+    } else if (pm.type === 'classic') {
+      modalTitle.textContent = 'Résultat !';
+      winnerResult.textContent = pm.winnerText;
       modalSubtitle.style.display = 'block';
-      modalSubtitle.textContent = "Que souhaitez-vous faire ?";
+      modalSubtitle.textContent = 'Que souhaitez-vous faire ?';
       modalActions.innerHTML = `
         <button class="btn-secondary" id="keepBtn">Ne rien faire</button>
         <button class="btn-danger" id="removeBtn">Enlever la case</button>
       `;
 
-      document.getElementById('keepBtn').addEventListener('click', () => modal.classList.remove('active'));
+      document.getElementById('keepBtn').addEventListener('click', () => {
+        tab.pendingModal = null;
+        modal.classList.remove('active');
+      });
       document.getElementById('removeBtn').addEventListener('click', () => {
-        if (winningIndex !== null && items[winningIndex]) {
-          items.splice(winningIndex, 1);
-          assignHarmoniousColors(items);
-          saveState();
-          renderActiveList();
-          renderHistoryList();
+        if (pm.winningIndex !== null && tab.items[pm.winningIndex]) {
+          tab.items.splice(pm.winningIndex, 1);
+          assignHarmoniousColors(tab.items);
+          persistTabs();
         }
+        tab.pendingModal = null;
+        modal.classList.remove('active');
+        syncUIWithActiveTab();
+      });
+    } else if (pm.type === 'sniper') {
+      modalTitle.textContent = '🎯 Mode Sniper !';
+      winnerResult.innerHTML = `<span style="font-size: 0.95rem; color: var(--text-muted); font-weight: normal; display: block; margin-bottom: 6px;">Tireur désigné :</span>${escapeHTML(pm.sniperText)}`;
+      modalSubtitle.style.display = 'block';
+      modalSubtitle.textContent = 'Choisissez une autre case à éliminer de la roue :';
+
+      // Regrouper les autres cases (hors la part du sniper)
+      const otherGroups = new Map();
+      tab.items.forEach((it, idx) => {
+        if (idx === pm.sniperIndex) return;
+        const key = it.text.trim().toLowerCase();
+        if (!otherGroups.has(key)) {
+          otherGroups.set(key, { text: it.text, count: 0, firstIdx: idx });
+        }
+        otherGroups.get(key).count++;
+      });
+
+      sniperTargetsContainer.style.display = 'flex';
+      otherGroups.forEach((grp) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sniper-target-btn';
+        btn.innerHTML = `<span>${escapeHTML(grp.text)}</span><span style="color: var(--text-muted); font-size: 0.8rem;">(x${grp.count})</span>`;
+        btn.addEventListener('click', () => {
+          tab.items.splice(grp.firstIdx, 1);
+          assignHarmoniousColors(tab.items);
+          tab.pendingModal = null;
+          persistTabs();
+          modal.classList.remove('active');
+          showToast(`${pm.sniperText} a éliminé ${grp.text} !`);
+          syncUIWithActiveTab();
+        });
+        sniperTargetsContainer.appendChild(btn);
+      });
+
+      modalActions.innerHTML = `
+        <button class="btn-secondary" id="cancelSniperBtn">Ne rien éliminer</button>
+      `;
+      document.getElementById('cancelSniperBtn').addEventListener('click', () => {
+        tab.pendingModal = null;
         modal.classList.remove('active');
       });
     }
@@ -1967,18 +2233,15 @@
     modal.classList.add('active');
   }
 
-  function saveState() {
-    saveData('wheel_items', items);
-    saveData('wheel_history', historyItems);
-  }
-
+  // --- Rendu de la liste de droite (ordonnée à l'identique) ---
   function renderActiveList() {
-    checkAndCleanNextWin();
+    const tab = getActiveTab();
+    const items = tab.items;
     countSpan.textContent = items.length;
     activeList.innerHTML = '';
+
     if (items.length === 0) {
       activeList.innerHTML = '<div class="empty-msg">Aucune case active</div>';
-      drawWheel();
       return;
     }
 
@@ -1997,207 +2260,128 @@
     });
 
     sortedGroups.forEach(([key, group]) => {
-      const isNextWin = key === "le prochain gagne";
       const li = document.createElement('li');
       li.dataset.key = key;
       li.dataset.text = group.text;
-      
-      if (isNextWin) {
-        li.classList.add('next-win-item');
-      }
 
-      const badgeClass = group.count >= 3 ? 'badge-3' : (group.count === 2 ? 'badge-2' : (group.count === 1 ? 'badge-1' : 'badge-0'));
+      const badgeClass =
+        group.count >= 3 ? 'badge-3' :
+        group.count === 2 ? 'badge-2' :
+        group.count === 1 ? 'badge-1' : 'badge-0';
 
       const info = document.createElement('span');
       info.className = 'item-info';
-      info.innerHTML = `<span class="count-badge ${badgeClass}">(x${group.count})</span> ${group.text}`;
+      info.innerHTML = `<span class="count-badge ${badgeClass}">(x${group.count})</span> ${escapeHTML(group.text)}`;
 
       li.appendChild(info);
       activeList.appendChild(li);
     });
-
-    drawWheel();
   }
 
-  function renderHistoryList() {
-    historyList.innerHTML = '';
-    if (historyItems.length === 0) {
-      historyList.innerHTML = '<div class="empty-msg">Historique vide</div>';
-    } else {
-      historyItems.slice().reverse().forEach((item, indexFromReversed) => {
-        const realIndex = historyItems.length - 1 - indexFromReversed;
-        const key = item.text.trim().toLowerCase();
-        const wheelCount = items.filter(it => it.text.trim().toLowerCase() === key).length;
-        
-        const badgeClass = wheelCount >= 3 ? 'badge-3' : (wheelCount === 2 ? 'badge-2' : (wheelCount === 1 ? 'badge-1' : 'badge-0'));
-
-        const li = document.createElement('li');
-        li.dataset.index = realIndex;
-        li.innerHTML = `
-          <div class="item-info">
-            <strong><span class="count-badge ${badgeClass}">(x${wheelCount})</span> ${item.text}</strong>
-            <span class="meta-date">${item.date}</span>
-          </div>
-        `;
-        historyList.appendChild(li);
-      });
-    }
-  }
-
-  function addItem(textToAdd = null) {
-    if (items.length >= 100) {
-      showToast("Faut pas abuser des bonnes choses");
+  // --- Actions sur les cases ---
+  function addItem() {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
+    if (tab.items.length >= MAX_ITEMS_PER_WHEEL) {
+      showToast('Limite de 100 cases atteinte.');
       return;
     }
-    const text = textToAdd || itemInput.value.trim();
+    const text = itemInput.value.trim();
     if (!text) return;
-    
-    const newDate = new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-    const newItem = {
+
+    tab.items.push({
       id: Date.now() + Math.random(),
-      text: text,
-      date: newDate
-    };
-    
-    items.push(newItem);
-    assignHarmoniousColors(items);
-    
-    if (text.trim().toLowerCase() !== "le prochain gagne") {
-        const textLower = text.trim().toLowerCase();
-        
-        // On cherche si l'élément existe déjà dans l'historique (insensible à la casse)
-        const existingIndex = historyItems.findIndex(h => h.text.trim().toLowerCase() === textLower);
-        
-        if (existingIndex !== -1) {
-          // L'élément existe : on l'enlève de sa position actuelle
-          const existingItem = historyItems.splice(existingIndex, 1)[0];
-          // On met à jour sa date et on rafraîchit la casse du texte avec la nouvelle saisie
-          existingItem.date = newDate;
-          existingItem.text = text;
-          // On le replace à la fin du tableau (sera affiché en haut car la liste est inversée)
-          historyItems.push(existingItem);
-        } else {
-          // Nouvel élément, on l'ajoute simplement
-          historyItems.push(newItem);
-        }
-        
-        enforceHistoryLimit();
-    }
-    
-    if (!textToAdd) itemInput.value = '';
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  }
-
-  function addAllFromHistory() {
-    if (isSpinning || isSuspense || historyItems.length === 0) return;
-    let addedAny = false;
-    for (const h of historyItems) {
-      if (items.length >= 100) {
-        showToast("Faut pas abuser des bonnes choses");
-        break;
-      }
-      items.push({
-        id: Date.now() + Math.random(),
-        text: h.text,
-        date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
-      });
-      addedAny = true;
-    }
-    if (addedAny) {
-      assignHarmoniousColors(items);
-      saveState();
-      renderActiveList();
-      renderHistoryList();
-    }
-  }
-
-  function removeOneActiveItem(normalizedKey) {
-    if (isSpinning || isSuspense) return;
-    const idx = items.findIndex(it => it.text.trim().toLowerCase() === normalizedKey);
-    if (idx === -1) return;
-    items.splice(idx, 1);
-    assignHarmoniousColors(items);
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  }
-
-  function openConfirmModal(title, message, callback) {
-    confirmTitle.textContent = title;
-    confirmMessage.textContent = message;
-    pendingAction = callback;
-    confirmModal.classList.add('active');
-  }
-  function closeConfirmModal() {
-    confirmModal.classList.remove('active');
-    pendingAction = null;
-  }
-  actionConfirmBtn.addEventListener('click', () => {
-    if (pendingAction) pendingAction();
-    closeConfirmModal();
-  });
-  cancelConfirmBtn.addEventListener('click', closeConfirmModal);
-  
-  doubleBtn.addEventListener('click', () => {
-    if (isSpinning || isSuspense || items.length === 0) return;
-    if (items.length * 2 > 100) {
-      showToast("Faut pas abuser des bonnes choses");
-      return;
-    }
-    const duplicatedItems = items.map(item => ({
-      id: Date.now() + Math.random(),
-      text: item.text,
-      date: item.date
-    }));
-    items = items.concat(duplicatedItems);
-    assignHarmoniousColors(items);
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
-
-  removeDuplicatesBtn.addEventListener('click', () => {
-    if (isSpinning || isSuspense || items.length < 2) return;
-    const seen = new Set();
-    items = items.filter(item => {
-      const normalizedText = item.text.trim().toLowerCase();
-      if (seen.has(normalizedText)) return false;
-      seen.add(normalizedText);
-      return true;
+      text: text
     });
-    assignHarmoniousColors(items);
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
+    assignHarmoniousColors(tab.items);
+    itemInput.value = '';
+    persistTabs();
+    syncUIWithActiveTab();
+  }
 
-  shuffleBtn.addEventListener('click', () => {
-    if (isSpinning || isSuspense || items.length < 2) return;
-    shuffleArray(items);
-    saveState();
-    renderActiveList();
-  });
-
-  clearActiveBtn.addEventListener('click', () => {
-    if (items.length === 0 || isSpinning || isSuspense) return;
-    items = [];
-    saveState();
-    renderActiveList();
-    renderHistoryList();
-  });
-
-  addAllHistoryBtn.addEventListener('click', addAllFromHistory);
-  addNextWinBtn.addEventListener('click', () => addItem("Le prochain gagne"));
-  spinBtn.addEventListener('click', spin);
-  addBtn.addEventListener('click', () => addItem());
+  addBtn.addEventListener('click', addItem);
   itemInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') addItem();
   });
 
-  renderActiveList();
-  renderHistoryList();
+  spinBtn.addEventListener('click', () => {
+    const tab = getActiveTab();
+    startSpinForTab(tab);
+  });
+
+  stopAutoBtn.addEventListener('click', () => {
+    const tab = getActiveTab();
+    if (tab.autoTimerId) {
+      clearTimeout(tab.autoTimerId);
+      tab.autoTimerId = null;
+    }
+    tab.isAutoWaiting = false;
+    tab.autoStatusText = '';
+    if (tab.isSpinning && tab.spinAnim) {
+      // Arrête proprement l'auto-relance à la fin du tour en cours en basculant en Classic
+      tab.mode = 'classic';
+      persistTabs();
+      showToast('Mode auto arrêté (fin du tour en cours).');
+    } else {
+      showToast('Relance automatique annulée.');
+    }
+    syncUIWithActiveTab();
+  });
+
+  doubleBtn.addEventListener('click', () => {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length === 0) return;
+    if (tab.items.length * 2 > MAX_ITEMS_PER_WHEEL) {
+      showToast('Limite de 100 cases atteinte.');
+      return;
+    }
+    const duplicated = tab.items.map(it => ({
+      id: Date.now() + Math.random(),
+      text: it.text
+    }));
+    tab.items = tab.items.concat(duplicated);
+    assignHarmoniousColors(tab.items);
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  removeDuplicatesBtn.addEventListener('click', () => {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length < 2) return;
+    const seen = new Set();
+    tab.items = tab.items.filter(it => {
+      const key = it.text.trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    assignHarmoniousColors(tab.items);
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  shuffleBtn.addEventListener('click', () => {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length < 2) return;
+    for (let i = tab.items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tab.items[i], tab.items[j]] = [tab.items[j], tab.items[i]];
+    }
+    assignHarmoniousColors(tab.items);
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  clearActiveBtn.addEventListener('click', () => {
+    const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length === 0) return;
+    tab.items = [];
+    persistTabs();
+    syncUIWithActiveTab();
+  });
+
+  // Initialisation
+  syncUIWithActiveTab();
 </script>
 </body>
 </html>
