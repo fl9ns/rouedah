@@ -64,7 +64,7 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
       width: auto;
       max-width: 170px;
       white-space: nowrap;
@@ -94,6 +94,7 @@
       box-shadow: 0 0 6px #34d399;
       flex-shrink: 0;
       display: none;
+      will-change: transform, opacity;
       animation: pulse-dot 1s infinite;
     }
     .tab-btn.spinning .tab-spin-dot {
@@ -113,7 +114,7 @@
       font-size: 0.75rem;
       line-height: 1;
       opacity: 0.65;
-      transition: all 0.15s;
+      transition: opacity 0.15s, background-color 0.15s, color 0.15s;
       flex-shrink: 0;
     }
     .tab-close:hover {
@@ -161,6 +162,7 @@
       border-radius: 16px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
       height: 1032px;
+      contain: layout style;
     }
 
     /* Sélecteur de mode */
@@ -183,7 +185,7 @@
       font-weight: 600;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, color 0.15s;
       white-space: nowrap;
     }
     .mode-btn:hover:not(:disabled) {
@@ -219,7 +221,7 @@
       position: relative;
       width: 660px;
       height: 660px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .arrow {
       position: absolute;
@@ -283,7 +285,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       max-width: 660px;
       margin: 0 auto;
@@ -311,27 +313,52 @@
       width: 100px;
       accent-color: var(--primary);
     }
+
+    /* Bloc durée à 2 barres (Minutes + Secondes) */
     .duration-setting {
       flex-direction: column;
       align-items: stretch;
       gap: 6px;
+      padding: 8px 14px;
     }
-    .duration-setting input[type="range"] {
-      width: 100%;
-      margin-left: 0;
-    }
-    .duration-setting label {
+    .duration-total-header {
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
-    .duration-setting label strong {
+    .duration-total-header strong {
       color: var(--text);
     }
     #durationVal {
       cursor: pointer;
       text-decoration: underline dotted rgba(148, 163, 184, 0.5);
     }
+    .duration-sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .duration-sub-control {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .duration-sub-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .duration-sub-label strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .duration-sub-control input[type="range"] {
+      width: 100%;
+      margin: 0;
+    }
+
     .audio-settings-bar .setting-box {
       gap: 8px;
     }
@@ -349,7 +376,7 @@
       border-radius: 8px;
       font-size: 1.1rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
     .mute-btn:hover {
       background: rgba(255, 255, 255, 0.1);
@@ -365,7 +392,7 @@
       grid-template-columns: 95px 1fr 95px;
       align-items: center;
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding: 0 5px;
     }
     .spin-actions-wrapper {
@@ -433,7 +460,7 @@
       font-weight: 600;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.2s, transform 0.2s, opacity 0.2s;
       width: 100%;
     }
     button:hover:not(:disabled) {
@@ -451,7 +478,7 @@
       color: #f8fafc;
       width: auto;
       white-space: nowrap;
-      height: 38px;
+      height: 36px;
       padding: 0 12px;
       font-size: 0.82rem;
       font-weight: 500;
@@ -469,6 +496,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       display: flex;
       flex-direction: column;
+      contain: layout style;
     }
     .panel-add {
       height: 1032px;
@@ -571,7 +599,7 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     /* Menus contextuels */
@@ -594,7 +622,7 @@
       font-size: 0.85rem;
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background-color 0.15s;
     }
     .context-menu-item:hover {
       background: #334155;
@@ -628,7 +656,8 @@
       font-size: 0.95rem;
       box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
       opacity: 0;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      will-change: transform, opacity;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
       z-index: 300;
       pointer-events: none;
     }
@@ -675,12 +704,12 @@
     .btn-danger { background: #ef4444; }
     .btn-danger:hover { background: #dc2626; }
 
-    /* Liste de cibles dans la modale Sniper */
+    /* Liste de cibles dans la modale Sniper (au moins 12 lignes visibles) */
     .sniper-targets-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 280px;
+      max-height: min(600px, 66vh);
       overflow-y: auto;
       margin-top: 14px;
       text-align: left;
@@ -697,6 +726,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
     .sniper-target-btn:hover {
       background: rgba(239, 68, 68, 0.2);
@@ -731,7 +761,7 @@
     <!-- Sélecteur de mode -->
     <div class="mode-selector-bar" id="modeSelectorBar">
       <button class="mode-btn active" data-mode="classic" title="Choix manuel d'éliminer ou garder la case. À 2 cases, le gagnant est désigné.">Classic</button>
-      <button class="mode-btn" data-mode="auto" title="Élimine automatiquement la case tirée et relance après 3s jusqu'aux 2 dernières cases.">Classic auto</button>
+      <button class="mode-btn" data-mode="auto" title="Élimine automatiquement la case tirée et relance après 3s jusqu'aux 2 dernières cases.">Automatique</button>
       <button class="mode-btn" data-mode="next_win" title="La case tirée au prochain lancer remporte immédiatement la partie.">Le prochain gagne</button>
       <button class="mode-btn" data-mode="sniper" title="La case tirée choisit une autre case de la roue à éliminer.">Sniper</button>
     </div>
@@ -765,11 +795,28 @@
         <button id="shuffleBtn" class="btn-secondary-action" style="flex: 1;" title="Mélanger l'ordre des cases">Mélanger</button>
       </div>
 
-      <!-- Durée (jusqu'à 69 minutes) -->
+      <!-- Durée à 2 barres : Minutes (0-69) et Secondes (5-59 ou 0-59) -->
       <div class="settings-bar">
         <div class="setting-box duration-setting">
-          <input type="range" id="durationInput" min="5" max="4140" value="9">
-          <label for="durationInput">Durée : <strong id="durationVal" title="Cliquer pour saisir une durée précise">9s</strong></label>
+          <div class="duration-total-header">
+            Durée : <strong id="durationVal" title="Cliquer pour saisir une durée précise">9s</strong>
+          </div>
+          <div class="duration-sliders-grid">
+            <div class="duration-sub-control">
+              <label for="minutesInput" class="duration-sub-label">
+                <span>Minutes</span>
+                <strong id="minutesVal">0m</strong>
+              </label>
+              <input type="range" id="minutesInput" min="0" max="69" value="0">
+            </div>
+            <div class="duration-sub-control">
+              <label for="secondsInput" class="duration-sub-label">
+                <span>Secondes</span>
+                <strong id="secondsVal">9s</strong>
+              </label>
+              <input type="range" id="secondsInput" min="5" max="59" value="9">
+            </div>
+          </div>
         </div>
       </div>
 
@@ -789,7 +836,7 @@
     </div>
 
     <div class="app-version">
-      Rouedah · version 0.14.0 · kick.com/redkhey
+      Rouedah · version 0.15.0 · kick.com/redkhey
     </div>
   </div>
 
@@ -860,10 +907,12 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
 
   const TWO_PI = Math.PI * 2;
+  const INV_TWO_PI = 1 / TWO_PI;
+  const RAD_TO_DEG = 180 / Math.PI;
   const MAX_TABS = 10;
   const MIN_TABS = 1;
   const MAX_ITEMS_PER_WHEEL = 100;
-  const MAX_DURATION_SECONDS = 69 * 60; // 4140s (69 minutes)
+  const MAX_DURATION_SECONDS = 69 * 60 + 59; // 4199s (69m 59s)
 
   // --- Clés LocalStorage ---
   const STORAGE_KEYS = {
@@ -916,7 +965,7 @@
     return `${m}m ${String(s).padStart(2, '0')}s`;
   }
 
-  // --- Audio Global ---
+  // --- Audio Global (AudioContext initialisé à la demande) ---
   const savedAudio = loadJSON(STORAGE_KEYS.AUDIO, {
     isMuted: false,
     tickVolume: 1,
@@ -927,7 +976,7 @@
   let tickVolume = parseFloat(savedAudio.tickVolume ?? 1);
   let victoryVolume = parseFloat(savedAudio.victoryVolume ?? 0.2);
 
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  let audioCtx = null;
   const victorySound = new Audio('victory-zelda-fix.mp3');
   victorySound.volume = victoryVolume;
 
@@ -937,24 +986,30 @@
 
   function playTickSound() {
     if (isMuted || tickVolume === 0) return;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+    }
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
+    const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.03);
+    osc.frequency.setValueAtTime(300, now);
+    osc.frequency.exponentialRampToValueAtTime(160, now + 0.03);
 
-    gain.gain.setValueAtTime(0, audioCtx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.06 * tickVolume, audioCtx.currentTime + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.03);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.06 * tickVolume, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
 
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.03);
+    osc.start(now);
+    osc.stop(now + 0.03);
   }
 
   function playVictorySound() {
@@ -999,11 +1054,11 @@
       'wheel_tick_vol',
       'wheel_victory_vol'
     ];
-    legacyKeys.forEach(key => {
+    for (let i = 0; i < legacyKeys.length; i++) {
       try {
-        localStorage.removeItem(key);
+        localStorage.removeItem(legacyKeys[i]);
       } catch (e) {}
-    });
+    }
   }
 
   migrateAndCleanLegacyStorage();
@@ -1043,16 +1098,19 @@
   function triggerConfetti() {
     confettiParticles = [];
     const colors = ['#f43f5e', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+    const cx = confettiCanvas.width * 0.5;
+    const cy = confettiCanvas.height * 0.5 - 50;
+
     for (let i = 0; i < 120; i++) {
       confettiParticles.push({
-        x: confettiCanvas.width / 2,
-        y: confettiCanvas.height / 2 - 50,
+        x: cx,
+        y: cy,
         vx: (Math.random() - 0.5) * 18,
         vy: (Math.random() - 0.8) * 16 - 2,
         size: Math.random() * 8 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 10,
+        color: colors[(Math.random() * colors.length) | 0],
+        rotation: Math.random() * TWO_PI,
+        vRot: (Math.random() - 0.5) * 0.1745,
         gravity: 0.3,
         opacity: 1
       });
@@ -1066,7 +1124,8 @@
       cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
 
       let alive = false;
-      confettiParticles.forEach(p => {
+      for (let i = 0; i < confettiParticles.length; i++) {
+        const p = confettiParticles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += p.gravity;
@@ -1077,40 +1136,42 @@
           alive = true;
           cCtx.save();
           cCtx.translate(p.x, p.y);
-          cCtx.rotate((p.rotation * Math.PI) / 180);
-          cCtx.globalAlpha = Math.max(0, p.opacity);
+          cCtx.rotate(p.rotation);
+          cCtx.globalAlpha = p.opacity;
           cCtx.fillStyle = p.color;
-          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          const half = -p.size * 0.5;
+          cCtx.fillRect(half, half, p.size, p.size);
           cCtx.restore();
         }
-      });
+      }
 
       if (alive) {
         confettiAnimationId = requestAnimationFrame(animateConfetti);
       } else {
+        confettiAnimationId = null;
         cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       }
     }
-    animateConfetti();
+    confettiAnimationId = requestAnimationFrame(animateConfetti);
   }
 
   // --- Toast ---
+  const toastEl = document.getElementById('toastNotification');
   let toastTimer;
   function showToast(message) {
-    const toast = document.getElementById('toastNotification');
-    toast.textContent = message;
-    toast.classList.add('active');
+    toastEl.textContent = message;
+    toastEl.classList.add('active');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('active'), 2800);
+    toastTimer = setTimeout(() => toastEl.classList.remove('active'), 2800);
   }
 
   // --- Gestion des couleurs pastel ---
   function assignHarmoniousColors(array) {
     if (array.length === 0) return;
-    let currentHue = Math.floor(Math.random() * 360);
+    let currentHue = (Math.random() * 360) | 0;
     for (let i = 0; i < array.length; i++) {
       array[i].hue = currentHue;
-      const step = 45 + Math.floor(Math.random() * 90);
+      const step = 45 + ((Math.random() * 90) | 0);
       currentHue = (currentHue + step) % 360;
     }
     if (array.length > 1) {
@@ -1122,10 +1183,6 @@
         array[array.length - 1].hue = (lastHue + 60) % 360;
       }
     }
-  }
-
-  function getPastelColor(hue) {
-    return `hsl(${hue}, 75%, 78%)`;
   }
 
   // --- Gestion des Onglets (1 min à 10 max) ---
@@ -1142,7 +1199,8 @@
       mode: 'classic', // 'classic' | 'auto' | 'next_win' | 'sniper'
       duration: 9,
       currentRotation: 0,
-      // États runtime (non sauvegardés dans localStorage)
+      // États runtime & cache de rendu (non sauvegardés dans localStorage)
+      renderCache: null,
       isSpinning: false,
       isSuspense: false,
       isAutoWaiting: false,
@@ -1179,6 +1237,7 @@
         mode: ['classic', 'auto', 'next_win', 'sniper'].includes(t.mode) ? t.mode : 'classic',
         duration: Math.min(MAX_DURATION_SECONDS, Math.max(5, parseInt(t.duration, 10) || 9)),
         currentRotation: typeof t.currentRotation === 'number' ? t.currentRotation : 0,
+        renderCache: null,
         isSpinning: false,
         isSuspense: false,
         isAutoWaiting: false,
@@ -1205,6 +1264,10 @@
     return tabs.find(t => t.id === activeTabId) || tabs[0];
   }
 
+  function invalidateWheelCache(tab) {
+    tab.renderCache = null;
+  }
+
   function persistTabs() {
     const serializable = tabs.map(t => ({
       id: t.id,
@@ -1222,6 +1285,7 @@
   const tabsListEl = document.getElementById('tabsList');
   const addTabBtn = document.getElementById('addTabBtn');
   const modeSelectorBar = document.getElementById('modeSelectorBar');
+  const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
   const canvas = document.getElementById('wheel');
   const ctx = canvas.getContext('2d');
   const spinBtn = document.getElementById('spinBtn');
@@ -1231,7 +1295,10 @@
   const shuffleBtn = document.getElementById('shuffleBtn');
   const doubleBtn = document.getElementById('doubleBtn');
   const removeDuplicatesBtn = document.getElementById('removeDuplicatesBtn');
-  const durationInput = document.getElementById('durationInput');
+  const minutesInput = document.getElementById('minutesInput');
+  const secondsInput = document.getElementById('secondsInput');
+  const minutesVal = document.getElementById('minutesVal');
+  const secondsVal = document.getElementById('secondsVal');
   const durationVal = document.getElementById('durationVal');
   const tickVolInput = document.getElementById('tickVolInput');
   const vicVolInput = document.getElementById('vicVolInput');
@@ -1258,8 +1325,9 @@
 
   // --- Rendu de la barre d'onglets ---
   function renderTabsBar() {
-    tabsListEl.innerHTML = '';
-    tabs.forEach(tab => {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < tabs.length; i++) {
+      const tab = tabs[i];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tab-btn' + (tab.id === activeTabId ? ' active' : '') + ((tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) ? ' spinning' : '');
@@ -1305,15 +1373,17 @@
         closeAllContextMenus();
         contextTabId = tab.id;
         const delItem = document.getElementById('tCtxDelete');
-        if (tabs.length <= MIN_TABS) delItem.classList.add('disabled');
-        else delItem.classList.remove('disabled');
+        delItem.classList.toggle('disabled', tabs.length <= MIN_TABS);
         tabContextMenu.style.top = `${e.clientY}px`;
         tabContextMenu.style.left = `${e.clientX}px`;
         tabContextMenu.classList.add('active');
       });
 
-      tabsListEl.appendChild(btn);
-    });
+      frag.appendChild(btn);
+    }
+
+    tabsListEl.innerHTML = '';
+    tabsListEl.appendChild(frag);
 
     addTabBtn.disabled = tabs.length >= MAX_TABS;
     addTabBtn.style.display = tabs.length >= MAX_TABS ? 'none' : 'flex';
@@ -1375,47 +1445,53 @@
 
   addTabBtn.addEventListener('click', addNewTab);
 
+  // --- Mise à jour visuelle des 2 barres de durée (Minutes + Secondes) ---
+  function syncDurationSlidersUI(totalSeconds) {
+    const clamped = Math.min(MAX_DURATION_SECONDS, Math.max(5, Math.round(totalSeconds)));
+    const mins = (clamped / 60) | 0;
+    const secs = clamped % 60;
+
+    minutesInput.value = mins;
+    secondsInput.min = mins === 0 ? '5' : '0';
+    secondsInput.value = secs;
+
+    minutesVal.textContent = `${mins}m`;
+    secondsVal.textContent = `${secs}s`;
+    durationVal.textContent = formatDurationLabel(clamped);
+  }
+
   // --- Synchronisation complète de l'interface avec l'onglet actif ---
   function syncUIWithActiveTab() {
     const tab = getActiveTab();
     renderTabsBar();
 
-    // Modes
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === tab.mode);
-    });
-
-    // Durée
-    durationInput.value = tab.duration;
-    durationVal.textContent = formatDurationLabel(tab.duration);
-
-    // État occupé (rotation, suspense, attente auto)
     const isBusy = tab.isSpinning || tab.isSuspense || tab.isAutoWaiting;
+    for (let i = 0; i < modeBtns.length; i++) {
+      const btn = modeBtns[i];
+      btn.classList.toggle('active', btn.dataset.mode === tab.mode);
+      btn.disabled = isBusy;
+    }
+
+    syncDurationSlidersUI(tab.duration);
+
     spinBtn.disabled = isBusy || tab.items.length < 2;
     shuffleBtn.disabled = isBusy || tab.items.length < 2;
     doubleBtn.disabled = isBusy || tab.items.length === 0;
     removeDuplicatesBtn.disabled = isBusy || tab.items.length < 2;
-    durationInput.disabled = isBusy;
+    minutesInput.disabled = isBusy;
+    secondsInput.disabled = isBusy;
     itemInput.disabled = isBusy;
     addBtn.disabled = isBusy;
     clearActiveBtn.disabled = isBusy || tab.items.length === 0;
-    document.querySelectorAll('.mode-btn').forEach(b => b.disabled = isBusy);
 
-    // Bouton Stop en mode Classic auto
-    if (tab.mode === 'auto' && isBusy) {
-      stopAutoBtn.style.display = 'block';
-    } else {
-      stopAutoBtn.style.display = 'none';
-    }
+    stopAutoBtn.style.display = (tab.mode === 'auto' && isBusy) ? 'block' : 'none';
 
-    // Temps restant (uniquement pendant la rotation pure, sans délai)
     if (tab.isSpinning) {
       remainingTimeDisplay.textContent = `Temps restant : ${formatRemainingTime(tab.remainingTime)}`;
     } else {
       remainingTimeDisplay.textContent = '';
     }
 
-    // Overlay central sur la roue (ex: annonce élimination auto)
     if (tab.isAutoWaiting && tab.autoStatusText) {
       wheelStatusOverlay.textContent = tab.autoStatusText;
       wheelStatusOverlay.className = 'wheel-status-overlay active auto-elim';
@@ -1424,7 +1500,6 @@
       wheelStatusOverlay.textContent = '';
     }
 
-    // Modale en attente sur cet onglet
     if (tab.pendingModal) {
       renderPendingModal(tab);
     } else {
@@ -1452,29 +1527,21 @@
   vicVolInput.value = victoryVolume * 100;
 
   function updateMuteUI() {
-    if (isMuted) {
-      muteBtn.textContent = '🔇';
-      muteBtn.classList.add('muted');
-      tickVolInput.disabled = true;
-      vicVolInput.disabled = true;
-      testVicBtn.disabled = true;
-    } else {
-      muteBtn.textContent = '🔊';
-      muteBtn.classList.remove('muted');
-      tickVolInput.disabled = false;
-      vicVolInput.disabled = false;
-      testVicBtn.disabled = false;
-    }
+    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    muteBtn.classList.toggle('muted', isMuted);
+    tickVolInput.disabled = isMuted;
+    vicVolInput.disabled = isMuted;
+    testVicBtn.disabled = isMuted;
   }
   updateMuteUI();
 
   tickVolInput.addEventListener('input', (e) => {
-    tickVolume = e.target.value / 100;
+    tickVolume = e.target.value * 0.01;
     saveAudioSettings();
   });
 
   vicVolInput.addEventListener('input', (e) => {
-    victoryVolume = e.target.value / 100;
+    victoryVolume = e.target.value * 0.01;
     victorySound.volume = victoryVolume;
     saveAudioSettings();
   });
@@ -1492,52 +1559,67 @@
     updateMuteUI();
   });
 
-  // --- Durée (5s à 69 minutes) ---
-  durationInput.addEventListener('input', (e) => {
+  // --- Durée : 2 barres (Minutes 0..69 + Secondes 5..59 ou 0..59) ---
+  function handleDurationSlidersChange() {
     const tab = getActiveTab();
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
-    const val = parseInt(e.target.value, 10);
-    tab.duration = val;
-    durationVal.textContent = formatDurationLabel(val);
+
+    const mins = parseInt(minutesInput.value, 10) || 0;
+    let secs = parseInt(secondsInput.value, 10) || 0;
+
+    if (mins === 0) {
+      secondsInput.min = '5';
+      if (secs < 5) {
+        secs = 5;
+        secondsInput.value = '5';
+      }
+    } else {
+      secondsInput.min = '0';
+    }
+
+    const total = mins * 60 + secs;
+    tab.duration = total;
+    syncDurationSlidersUI(total);
     persistTabs();
-  });
+  }
+
+  minutesInput.addEventListener('input', handleDurationSlidersChange);
+  secondsInput.addEventListener('input', handleDurationSlidersChange);
 
   durationVal.addEventListener('click', () => {
     const tab = getActiveTab();
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
-    const input = prompt('Saisir la durée en secondes (5 à 4140s = 69 min) :', tab.duration);
+    const input = prompt(`Saisir la durée en secondes (5 à ${MAX_DURATION_SECONDS}s = 69m 59s) :`, tab.duration);
     if (input !== null) {
       const parsed = parseInt(input.trim(), 10);
       if (!isNaN(parsed) && parsed >= 5 && parsed <= MAX_DURATION_SECONDS) {
         tab.duration = parsed;
-        durationInput.value = parsed;
-        durationVal.textContent = formatDurationLabel(parsed);
+        syncDurationSlidersUI(parsed);
         persistTabs();
       } else {
-        showToast('Durée invalide (entre 5s et 4140s).');
+        showToast(`Durée invalide (entre 5s et ${MAX_DURATION_SECONDS}s).`);
       }
     }
   });
 
-  // --- Géométrie & Dessin de la Roue ---
+  // --- Géométrie & Dessin de la Roue (avec cache de rendu) ---
+  const WHEEL_CENTER = canvas.width * 0.5;
+  const WHEEL_RADIUS = WHEEL_CENTER - 8;
+  const WHEEL_INNER_RADIUS = 20;
+  const WHEEL_MAX_TEXT_WIDTH = WHEEL_RADIUS - WHEEL_INNER_RADIUS - 24;
+
   function getSliceIndexAtAngle(pointerAngle, rotation, numItems) {
-    const sliceAngle = TWO_PI / numItems;
-    const normalizedRotation = ((rotation % TWO_PI) + TWO_PI) % TWO_PI;
-    let relativeAngle = (pointerAngle - normalizedRotation) % TWO_PI;
-    if (relativeAngle < 0) relativeAngle += TWO_PI;
-    return Math.floor(relativeAngle / sliceAngle) % numItems;
+    let rel = (pointerAngle - rotation) % TWO_PI;
+    if (rel < 0) rel += TWO_PI;
+    return ((rel * INV_TWO_PI * numItems) | 0) % numItems;
   }
 
-  function getWheelHitRadius() {
-    return (canvas.width / 2) - 8;
-  }
-
-  function drawSliceOutline(rotation, index, sliceAngle, center, radius, color, lineWidth) {
-    const innerRadius = 20;
+  function drawSliceOutline(rotation, index, sliceAngle, color, lineWidth) {
     const angle = rotation + index * sliceAngle;
+    const endAngle = angle + sliceAngle;
     ctx.beginPath();
-    ctx.arc(center, center, radius, angle, angle + sliceAngle, false);
-    ctx.arc(center, center, innerRadius, angle + sliceAngle, angle, true);
+    ctx.arc(WHEEL_CENTER, WHEEL_CENTER, WHEEL_RADIUS, angle, endAngle, false);
+    ctx.arc(WHEEL_CENTER, WHEEL_CENTER, WHEEL_INNER_RADIUS, endAngle, angle, true);
     ctx.closePath();
     ctx.strokeStyle = color;
     ctx.lineWidth = lineWidth;
@@ -1553,68 +1635,101 @@
     return truncated + '...';
   }
 
+  function getWheelRenderCache(tab) {
+    const items = tab.items;
+    const numItems = items.length;
+    if (tab.renderCache && tab.renderCache.numItems === numItems) {
+      return tab.renderCache;
+    }
+
+    const sliceAngle = TWO_PI / numItems;
+    const halfSlice = sliceAngle * 0.5;
+    const fontSize = Math.max(12, Math.min(18, 330 / numItems));
+    const font = `600 ${fontSize}px system-ui`;
+    ctx.font = font;
+
+    const slices = new Array(numItems);
+    for (let i = 0; i < numItems; i++) {
+      const it = items[i];
+      slices[i] = {
+        fillStyle: `hsl(${it.hue}, 75%, 78%)`,
+        label: truncateTextToWidth(it.text, WHEEL_MAX_TEXT_WIDTH),
+        startOffset: i * sliceAngle,
+        midOffset: i * sliceAngle + halfSlice
+      };
+    }
+
+    tab.renderCache = {
+      numItems,
+      sliceAngle,
+      font,
+      slices
+    };
+    return tab.renderCache;
+  }
+
   let selectedSliceIndex = null;
 
   function drawWheel() {
     const tab = getActiveTab();
-    const items = tab.items;
-    const numItems = items.length;
-    const width = canvas.width;
-    const height = canvas.height;
-    const center = width / 2;
-    const radius = center - 8;
-    const innerRadius = 20;
+    const numItems = tab.items.length;
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (numItems === 0) {
       ctx.fillStyle = '#334155';
       ctx.beginPath();
-      ctx.arc(center, center, radius, 0, TWO_PI, false);
-      ctx.arc(center, center, innerRadius, TWO_PI, 0, true);
+      ctx.arc(WHEEL_CENTER, WHEEL_CENTER, WHEEL_RADIUS, 0, TWO_PI, false);
+      ctx.arc(WHEEL_CENTER, WHEEL_CENTER, WHEEL_INNER_RADIUS, TWO_PI, 0, true);
       ctx.fill();
       ctx.fillStyle = '#94a3b8';
       ctx.font = '18px system-ui';
       ctx.textAlign = 'center';
-      ctx.fillText('Aucune case sur la roue', center, center - innerRadius - 20);
+      ctx.fillText('Aucune case sur la roue', WHEEL_CENTER, WHEEL_CENTER - WHEEL_INNER_RADIUS - 20);
       return;
     }
 
-    const sliceAngle = TWO_PI / numItems;
-    const maxTextWidth = radius - innerRadius - 24;
+    const cache = getWheelRenderCache(tab);
+    const { sliceAngle, font, slices } = cache;
+    const rot = tab.currentRotation;
 
-    items.forEach((item, i) => {
-      const angle = tab.currentRotation + i * sliceAngle;
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 2;
+
+    for (let i = 0; i < numItems; i++) {
+      const s = slices[i];
+      const angle = rot + s.startOffset;
+      const endAngle = angle + sliceAngle;
 
       ctx.beginPath();
-      ctx.fillStyle = getPastelColor(item.hue);
-      ctx.arc(center, center, radius, angle, angle + sliceAngle, false);
-      ctx.arc(center, center, innerRadius, angle + sliceAngle, angle, true);
+      ctx.fillStyle = s.fillStyle;
+      ctx.arc(WHEEL_CENTER, WHEEL_CENTER, WHEEL_RADIUS, angle, endAngle, false);
+      ctx.arc(WHEEL_CENTER, WHEEL_CENTER, WHEEL_INNER_RADIUS, endAngle, angle, true);
       ctx.closePath();
       ctx.fill();
-
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 2;
       ctx.stroke();
-
-      ctx.save();
-      ctx.translate(center, center);
-      ctx.rotate(angle + sliceAngle / 2);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#000000';
-      const fontSize = Math.max(12, Math.min(18, 330 / numItems));
-      ctx.font = `600 ${fontSize}px system-ui`;
-      const text = truncateTextToWidth(item.text, maxTextWidth);
-      ctx.fillText(text, radius - 18, 6);
-      ctx.restore();
-    });
-
-    if (selectedSliceIndex !== null && items[selectedSliceIndex]) {
-      drawSliceOutline(tab.currentRotation, selectedSliceIndex, sliceAngle, center, radius, '#38bdf8', 5);
     }
 
-    if ((tab.isSuspense || tab.isAutoWaiting) && tab.winningIndex !== null && items[tab.winningIndex]) {
-      drawSliceOutline(tab.currentRotation, tab.winningIndex, sliceAngle, center, radius, '#ef4444', 5);
+    ctx.font = font;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#000000';
+    const textRadius = WHEEL_RADIUS - 18;
+
+    for (let i = 0; i < numItems; i++) {
+      const s = slices[i];
+      ctx.save();
+      ctx.translate(WHEEL_CENTER, WHEEL_CENTER);
+      ctx.rotate(rot + s.midOffset);
+      ctx.fillText(s.label, textRadius, 6);
+      ctx.restore();
+    }
+
+    if (selectedSliceIndex !== null && tab.items[selectedSliceIndex]) {
+      drawSliceOutline(rot, selectedSliceIndex, sliceAngle, '#38bdf8', 5);
+    }
+
+    if ((tab.isSuspense || tab.isAutoWaiting) && tab.winningIndex !== null && tab.items[tab.winningIndex]) {
+      drawSliceOutline(rot, tab.winningIndex, sliceAngle, '#ef4444', 5);
     }
   }
 
@@ -1630,12 +1745,11 @@
     if (e.button !== 0) return;
 
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left - (canvas.width / 2);
-    const y = e.clientY - rect.top - (canvas.height / 2);
-    const distanceFromCenter = Math.sqrt(x * x + y * y);
-    const radius = getWheelHitRadius();
+    const x = e.clientX - rect.left - WHEEL_CENTER;
+    const y = e.clientY - rect.top - WHEEL_CENTER;
+    const distSq = x * x + y * y;
 
-    if (distanceFromCenter <= radius && distanceFromCenter >= 20) {
+    if (distSq <= WHEEL_RADIUS * WHEEL_RADIUS && distSq >= WHEEL_INNER_RADIUS * WHEEL_INNER_RADIUS) {
       isDraggingWheel = true;
       startMouseAngle = Math.atan2(y, x);
       lastDragAngle = startMouseAngle;
@@ -1648,17 +1762,16 @@
     if (!isDraggingWheel) return;
     const tab = getActiveTab();
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left - (canvas.width / 2);
-    const y = e.clientY - rect.top - (canvas.height / 2);
+    const x = e.clientX - rect.left - WHEEL_CENTER;
+    const y = e.clientY - rect.top - WHEEL_CENTER;
     const currentMouseAngle = Math.atan2(y, x);
 
     let deltaAngle = currentMouseAngle - lastDragAngle;
     if (deltaAngle > Math.PI) deltaAngle -= TWO_PI;
     else if (deltaAngle < -Math.PI) deltaAngle += TWO_PI;
 
-    const deltaDeg = (deltaAngle * 180) / Math.PI;
-    globalStats.totalDeltaDegrees += deltaDeg;
-    persistGlobalStats();
+    globalStats.totalDeltaDegrees += deltaAngle * RAD_TO_DEG;
+    updateGlobalStatsUI();
 
     lastDragAngle = currentMouseAngle;
     tab.currentRotation = startRotation + (currentMouseAngle - startMouseAngle);
@@ -1668,6 +1781,7 @@
   window.addEventListener('mouseup', () => {
     if (isDraggingWheel) {
       isDraggingWheel = false;
+      persistGlobalStats();
       persistTabs();
     }
   });
@@ -1705,11 +1819,11 @@
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length === 0) return;
 
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left - (canvas.width / 2);
-    const y = e.clientY - rect.top - (canvas.height / 2);
-    const dist = Math.sqrt(x * x + y * y);
+    const x = e.clientX - rect.left - WHEEL_CENTER;
+    const y = e.clientY - rect.top - WHEEL_CENTER;
+    const distSq = x * x + y * y;
 
-    if (dist > getWheelHitRadius() || dist < 20) {
+    if (distSq > WHEEL_RADIUS * WHEEL_RADIUS || distSq < WHEEL_INNER_RADIUS * WHEEL_INNER_RADIUS) {
       closeAllContextMenus();
       return;
     }
@@ -1735,6 +1849,7 @@
     }
     tab.items.push({ id: Date.now() + Math.random(), text: tab.items[index].text });
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -1765,9 +1880,10 @@
     const newText = prompt('Modifier le nom de la case :', currentText);
     if (newText !== null && newText.trim() !== '') {
       const trimmed = newText.trim();
-      tab.items.forEach(item => {
-        if (item.text.trim().toLowerCase() === currentKey) item.text = trimmed;
-      });
+      for (let i = 0; i < tab.items.length; i++) {
+        if (tab.items[i].text.trim().toLowerCase() === currentKey) tab.items[i].text = trimmed;
+      }
+      invalidateWheelCache(tab);
       persistTabs();
       syncUIWithActiveTab();
     }
@@ -1780,6 +1896,7 @@
     if (index === null || !tab.items[index]) return;
     tab.items.splice(index, 1);
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -1789,6 +1906,7 @@
     closeAllContextMenus();
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
     tab.items = [];
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -1803,11 +1921,12 @@
 
     selectedActiveKey = li.dataset.key;
     selectedActiveOriginalText = li.dataset.text;
-    const count = tab.items.filter(it => it.text.trim().toLowerCase() === selectedActiveKey).length;
+    let count = 0;
+    for (let i = 0; i < tab.items.length; i++) {
+      if (tab.items[i].text.trim().toLowerCase() === selectedActiveKey) count++;
+    }
 
-    const delAllEl = document.getElementById('aCtxDeleteAll');
-    if (count <= 1) delAllEl.classList.add('disabled');
-    else delAllEl.classList.remove('disabled');
+    document.getElementById('aCtxDeleteAll').classList.toggle('disabled', count <= 1);
 
     activeContextMenu.style.top = `${e.clientY}px`;
     activeContextMenu.style.left = `${e.clientX}px`;
@@ -1827,6 +1946,7 @@
     if (orig) {
       tab.items.push({ id: Date.now() + Math.random(), text: orig.text });
       assignHarmoniousColors(tab.items);
+      invalidateWheelCache(tab);
       persistTabs();
       syncUIWithActiveTab();
     }
@@ -1855,9 +1975,10 @@
     const newText = prompt('Modifier le nom de la case :', currentText);
     if (newText !== null && newText.trim() !== '') {
       const trimmed = newText.trim();
-      tab.items.forEach(item => {
-        if (item.text.trim().toLowerCase() === key) item.text = trimmed;
-      });
+      for (let i = 0; i < tab.items.length; i++) {
+        if (tab.items[i].text.trim().toLowerCase() === key) tab.items[i].text = trimmed;
+      }
+      invalidateWheelCache(tab);
       persistTabs();
       syncUIWithActiveTab();
     }
@@ -1872,6 +1993,7 @@
     if (idx !== -1) {
       tab.items.splice(idx, 1);
       assignHarmoniousColors(tab.items);
+      invalidateWheelCache(tab);
       persistTabs();
       syncUIWithActiveTab();
     }
@@ -1884,6 +2006,7 @@
     if (!key) return;
     tab.items = tab.items.filter(it => it.text.trim().toLowerCase() !== key);
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -1893,6 +2016,7 @@
     closeAllContextMenus();
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting) return;
     tab.items = [];
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -1910,7 +2034,16 @@
     if (id) deleteTab(id);
   });
 
-  // --- Moteur de rotation multi-roues (1 boucle unifiée pour tous les onglets) ---
+  // --- Moteur de rotation multi-roues (boucle active uniquement en rotation) ---
+  let isAnimationLoopRunning = false;
+
+  function ensureAnimationLoopRunning() {
+    if (!isAnimationLoopRunning) {
+      isAnimationLoopRunning = true;
+      requestAnimationFrame(globalAnimationLoop);
+    }
+  }
+
   function startSpinForTab(tab) {
     if (tab.isSpinning || tab.isSuspense || tab.items.length < 2) return;
 
@@ -1923,11 +2056,19 @@
     globalStats.totalSpins++;
     persistGlobalStats();
 
-    const T = tab.duration;
-    const omega = 10;
-    const t_acc = Math.min(1.0, T * 0.2);
-    const t_dec = Math.min(3.5, T * 0.5);
+    // Variation aléatoire : ±20 % de la durée, plafonnée autour de ±30s (±20 % des 30s)
+    const twentyPercent = tab.duration * 0.2;
+    const maxDelta = twentyPercent > 30
+      ? 30 * (0.8 + Math.random() * 0.4)
+      : twentyPercent;
+    const randomOffset = (Math.random() * 2 - 1) * maxDelta;
+    const T = Math.min(MAX_DURATION_SECONDS, Math.max(5, tab.duration + randomOffset));
+
+    const omega = 9 + Math.random() * 2.5;
+    const t_acc = Math.min(1.0, T * (0.15 + Math.random() * 0.1));
+    const t_dec = Math.min(4.2, T * (0.45 + Math.random() * 0.15));
     const t_const = Math.max(0, T - t_acc - t_dec);
+    const easePower = 2.2 + Math.random() * 0.7;
 
     const randomTargetAngle = Math.random() * TWO_PI;
     const startAngle = tab.currentRotation;
@@ -1948,14 +2089,18 @@
       startTime: performance.now(),
       T,
       t_acc,
-      t_const,
-      t_dec,
+      t_acc_end: t_acc,
+      t_const_end: t_acc + t_const,
+      inv_t_dec: 1 / t_dec,
+      easePower,
       startAngle,
       lastAnimRotation: startAngle,
       totalRotationAngle,
       w: omega * scaleFactor,
+      half_a: 0.5 * (omega * scaleFactor) / t_acc,
       d_acc: theta_acc * scaleFactor,
-      d_const: theta_const * scaleFactor
+      d_acc_const: (theta_acc + theta_const) * scaleFactor,
+      d_dec_span: (totalRotationAngle - (theta_acc + theta_const) * scaleFactor)
     };
 
     tab.isSpinning = true;
@@ -1968,35 +2113,37 @@
     } else {
       renderTabsBar();
     }
+
+    ensureAnimationLoopRunning();
   }
 
   function globalAnimationLoop(now) {
+    let anySpinning = false;
     let anyStatsChanged = false;
-    const activeTab = getActiveTab();
+    let anyWheelFinished = false;
 
-    tabs.forEach(tab => {
-      if (!tab.isSpinning || !tab.spinAnim) return;
+    for (let i = 0; i < tabs.length; i++) {
+      const tab = tabs[i];
+      if (!tab.isSpinning || !tab.spinAnim) continue;
 
       const a = tab.spinAnim;
-      const elapsed = (now - a.startTime) / 1000;
-      let angleOffset = 0;
+      const elapsed = (now - a.startTime) * 0.001;
+      let angleOffset;
 
-      if (elapsed < a.t_acc) {
-        angleOffset = 0.5 * (a.w / a.t_acc) * Math.pow(elapsed, 2);
-      } else if (elapsed < a.t_acc + a.t_const) {
-        const t_c = elapsed - a.t_acc;
-        angleOffset = a.d_acc + (a.w * t_c);
+      if (elapsed < a.t_acc_end) {
+        angleOffset = a.half_a * elapsed * elapsed;
+      } else if (elapsed < a.t_const_end) {
+        angleOffset = a.d_acc + a.w * (elapsed - a.t_acc_end);
       } else if (elapsed < a.T) {
-        const t_d = elapsed - a.t_acc - a.t_const;
-        const progressD = Math.min(t_d / a.t_dec, 1);
-        const easeOutFactor = 1 - Math.pow(1 - progressD, 2.5);
-        angleOffset = a.d_acc + a.d_const + ((a.totalRotationAngle - a.d_acc - a.d_const) * easeOutFactor);
+        const progressD = Math.min((elapsed - a.t_const_end) * a.inv_t_dec, 1);
+        const easeOutFactor = 1 - Math.pow(1 - progressD, a.easePower);
+        angleOffset = a.d_acc_const + a.d_dec_span * easeOutFactor;
       } else {
         angleOffset = a.totalRotationAngle;
       }
 
       const targetRotationNow = a.startAngle + angleOffset;
-      const frameDeltaDeg = ((targetRotationNow - a.lastAnimRotation) * 180) / Math.PI;
+      const frameDeltaDeg = (targetRotationNow - a.lastAnimRotation) * RAD_TO_DEG;
       if (frameDeltaDeg !== 0) {
         globalStats.totalDeltaDegrees += frameDeltaDeg;
         anyStatsChanged = true;
@@ -2006,15 +2153,14 @@
       a.lastAnimRotation = targetRotationNow;
       tab.remainingTime = Math.max(0, a.T - elapsed);
 
+      const isActive = (tab.id === activeTabId);
       const currentSlice = getSliceIndexAtAngle(0, tab.currentRotation, tab.items.length);
       if (currentSlice !== tab.lastSliceIndex) {
-        if (tab.id === activeTab.id) {
-          playTickSound();
-        }
+        if (isActive) playTickSound();
         tab.lastSliceIndex = currentSlice;
       }
 
-      if (tab.id === activeTab.id) {
+      if (isActive) {
         remainingTimeDisplay.textContent = `Temps restant : ${formatRemainingTime(tab.remainingTime)}`;
         drawWheel();
       }
@@ -2025,9 +2171,9 @@
         tab.remainingTime = 0;
         tab.winningIndex = getSliceIndexAtAngle(0, tab.currentRotation, tab.items.length);
         tab.isSuspense = true;
-        persistTabs();
+        anyWheelFinished = true;
 
-        if (tab.id === activeTab.id) {
+        if (isActive) {
           remainingTimeDisplay.textContent = '';
           drawWheel();
         }
@@ -2037,16 +2183,29 @@
           tab.isSuspense = false;
           resolveSpinOutcome(tab);
         }, 1200);
+      } else {
+        anySpinning = true;
       }
-    });
-
-    if (anyStatsChanged) {
-      persistGlobalStats();
     }
 
-    requestAnimationFrame(globalAnimationLoop);
+    if (anyStatsChanged) {
+      updateGlobalStatsUI();
+    }
+
+    if (anyWheelFinished) {
+      persistGlobalStats();
+      persistTabs();
+    }
+
+    if (anySpinning) {
+      requestAnimationFrame(globalAnimationLoop);
+    } else {
+      isAnimationLoopRunning = false;
+      if (anyStatsChanged && !anyWheelFinished) {
+        persistGlobalStats();
+      }
+    }
   }
-  requestAnimationFrame(globalAnimationLoop);
 
   // --- Résolution selon le Mode de jeu ---
   function resolveSpinOutcome(tab) {
@@ -2093,9 +2252,10 @@
       // Élimine automatiquement la case et attend 3 secondes avant de relancer
       tab.items.splice(tab.winningIndex, 1);
       assignHarmoniousColors(tab.items);
+      invalidateWheelCache(tab);
       tab.winningIndex = null;
       tab.isAutoWaiting = true;
-      tab.autoStatusText = `Éliminé : ${winnerText} (relance dans 3s...)`;
+      tab.autoStatusText = `Éliminé : ${winnerText}`;
       persistTabs();
 
       if (tab.id === activeTabId) {
@@ -2143,7 +2303,9 @@
     sniperTargetsContainer.innerHTML = '';
 
     if (pm.type === 'victory') {
+      modalTitle.style.display = 'block';
       modalTitle.textContent = '🎉 Victoire !';
+      winnerResult.style.margin = '12px 0';
       winnerResult.innerHTML = `<span style="font-size: 1rem; color: var(--text-muted); font-weight: normal; display: block; margin-bottom: 8px;">Le gagnant est :</span>${escapeHTML(pm.winnerText)}`;
       modalSubtitle.style.display = 'none';
       modalActions.innerHTML = `
@@ -2163,7 +2325,9 @@
         modal.classList.remove('active');
       });
     } else if (pm.type === 'classic') {
+      modalTitle.style.display = 'block';
       modalTitle.textContent = 'Résultat !';
+      winnerResult.style.margin = '12px 0';
       winnerResult.textContent = pm.winnerText;
       modalSubtitle.style.display = 'block';
       modalSubtitle.textContent = 'Que souhaitez-vous faire ?';
@@ -2180,6 +2344,7 @@
         if (pm.winningIndex !== null && tab.items[pm.winningIndex]) {
           tab.items.splice(pm.winningIndex, 1);
           assignHarmoniousColors(tab.items);
+          invalidateWheelCache(tab);
           persistTabs();
         }
         tab.pendingModal = null;
@@ -2187,23 +2352,27 @@
         syncUIWithActiveTab();
       });
     } else if (pm.type === 'sniper') {
-      modalTitle.textContent = '🎯 Mode Sniper !';
-      winnerResult.innerHTML = `<span style="font-size: 0.95rem; color: var(--text-muted); font-weight: normal; display: block; margin-bottom: 6px;">Tireur désigné :</span>${escapeHTML(pm.sniperText)}`;
+      modalTitle.style.display = 'none';
+      winnerResult.style.margin = '0 0 10px 0';
+      winnerResult.innerHTML = `<span style="font-size: 0.95rem; color: var(--text-muted); font-weight: normal; display: block; margin-bottom: 4px;">Tireur désigné :</span>${escapeHTML(pm.sniperText)}`;
       modalSubtitle.style.display = 'block';
       modalSubtitle.textContent = 'Choisissez une autre case à éliminer de la roue :';
 
       // Regrouper les autres cases (hors la part du sniper)
       const otherGroups = new Map();
-      tab.items.forEach((it, idx) => {
-        if (idx === pm.sniperIndex) return;
+      for (let idx = 0; idx < tab.items.length; idx++) {
+        if (idx === pm.sniperIndex) continue;
+        const it = tab.items[idx];
         const key = it.text.trim().toLowerCase();
-        if (!otherGroups.has(key)) {
-          otherGroups.set(key, { text: it.text, count: 0, firstIdx: idx });
+        let entry = otherGroups.get(key);
+        if (!entry) {
+          entry = { text: it.text, count: 0, firstIdx: idx };
+          otherGroups.set(key, entry);
         }
-        otherGroups.get(key).count++;
-      });
+        entry.count++;
+      }
 
-      sniperTargetsContainer.style.display = 'flex';
+      const frag = document.createDocumentFragment();
       otherGroups.forEach((grp) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -2212,14 +2381,18 @@
         btn.addEventListener('click', () => {
           tab.items.splice(grp.firstIdx, 1);
           assignHarmoniousColors(tab.items);
+          invalidateWheelCache(tab);
           tab.pendingModal = null;
           persistTabs();
           modal.classList.remove('active');
           showToast(`${pm.sniperText} a éliminé ${grp.text} !`);
           syncUIWithActiveTab();
         });
-        sniperTargetsContainer.appendChild(btn);
+        frag.appendChild(btn);
       });
+
+      sniperTargetsContainer.appendChild(frag);
+      sniperTargetsContainer.style.display = 'flex';
 
       modalActions.innerHTML = `
         <button class="btn-secondary" id="cancelSniperBtn">Ne rien éliminer</button>
@@ -2238,7 +2411,6 @@
     const tab = getActiveTab();
     const items = tab.items;
     countSpan.textContent = items.length;
-    activeList.innerHTML = '';
 
     if (items.length === 0) {
       activeList.innerHTML = '<div class="empty-msg">Aucune case active</div>';
@@ -2246,20 +2418,25 @@
     }
 
     const groups = new Map();
-    items.forEach(item => {
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
       const key = item.text.trim().toLowerCase();
-      if (!groups.has(key)) {
-        groups.set(key, { text: item.text, count: 0 });
+      let entry = groups.get(key);
+      if (!entry) {
+        entry = { text: item.text, count: 0 };
+        groups.set(key, entry);
       }
-      groups.get(key).count++;
-    });
+      entry.count++;
+    }
 
     const sortedGroups = Array.from(groups.entries()).sort((a, b) => {
       if (b[1].count !== a[1].count) return b[1].count - a[1].count;
       return a[1].text.localeCompare(b[1].text, 'fr', { sensitivity: 'base' });
     });
 
-    sortedGroups.forEach(([key, group]) => {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < sortedGroups.length; i++) {
+      const [key, group] = sortedGroups[i];
       const li = document.createElement('li');
       li.dataset.key = key;
       li.dataset.text = group.text;
@@ -2274,8 +2451,11 @@
       info.innerHTML = `<span class="count-badge ${badgeClass}">(x${group.count})</span> ${escapeHTML(group.text)}`;
 
       li.appendChild(info);
-      activeList.appendChild(li);
-    });
+      frag.appendChild(li);
+    }
+
+    activeList.innerHTML = '';
+    activeList.appendChild(frag);
   }
 
   // --- Actions sur les cases ---
@@ -2294,6 +2474,7 @@
       text: text
     });
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     itemInput.value = '';
     persistTabs();
     syncUIWithActiveTab();
@@ -2321,7 +2502,7 @@
       // Arrête proprement l'auto-relance à la fin du tour en cours en basculant en Classic
       tab.mode = 'classic';
       persistTabs();
-      showToast('Mode auto arrêté (fin du tour en cours).');
+      showToast('Mode automatique arrêté (fin du tour en cours).');
     } else {
       showToast('Relance automatique annulée.');
     }
@@ -2341,6 +2522,7 @@
     }));
     tab.items = tab.items.concat(duplicated);
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -2356,6 +2538,7 @@
       return true;
     });
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -2364,10 +2547,11 @@
     const tab = getActiveTab();
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length < 2) return;
     for (let i = tab.items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = (Math.random() * (i + 1)) | 0;
       [tab.items[i], tab.items[j]] = [tab.items[j], tab.items[i]];
     }
     assignHarmoniousColors(tab.items);
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
@@ -2376,6 +2560,7 @@
     const tab = getActiveTab();
     if (tab.isSpinning || tab.isSuspense || tab.isAutoWaiting || tab.items.length === 0) return;
     tab.items = [];
+    invalidateWheelCache(tab);
     persistTabs();
     syncUIWithActiveTab();
   });
