@@ -701,7 +701,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background-image: url('noel.gif');
+      background-image: var(--panel-bg-gif, url('noel.gif'));
       background-repeat: no-repeat;
       background-position: center bottom;
       background-size: 100% auto;
@@ -1121,7 +1121,7 @@
     </div>
 
     <div class="app-version">
-      Rouedah · version 0.17.0 · kick.com/redkhey
+      Rouedah · version 0.18.0 · kick.com/redkhey
     </div>
   </div>
 
@@ -1702,10 +1702,21 @@
   const countSpan = document.getElementById('count');
   const activeList = document.getElementById('activeList');
 
-  // Gestion du GIF de fond sur le panneau droit
+  // Gestion du GIF de fond sur le panneau droit (alternance au clic uniquement)
   const panelAdd = document.querySelector('.panel-add');
+  const PANEL_GIFS = ['noel.gif', 'noel2.gif'];
+  let currentGifIndex = -1;
   let isManualWheelMoving = false;
   let manualDragStopTimer = null;
+
+  // Préchargement du second GIF pour éviter tout clignotement
+  const preloadGif2 = new Image();
+  preloadGif2.src = 'noel2.gif';
+
+  function switchRightPanelGif() {
+    currentGifIndex = (currentGifIndex + 1) % PANEL_GIFS.length;
+    panelAdd.style.setProperty('--panel-bg-gif', `url('${PANEL_GIFS[currentGifIndex]}')`);
+  }
 
   function updateRightPanelGif() {
     const tab = getActiveTab();
@@ -3125,6 +3136,8 @@
 
   spinBtn.addEventListener('click', () => {
     const tab = getActiveTab();
+    if (tab.isSpinning || tab.isSuspense || tab.items.length < 2) return;
+    switchRightPanelGif();
     startSpinForTab(tab, false);
   });
 
