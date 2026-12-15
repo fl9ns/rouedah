@@ -1121,7 +1121,7 @@
     </div>
 
     <div class="app-version">
-      Rouedah · version 0.18.0 · kick.com/redkhey
+      Rouedah · version 0.18.1 · kick.com/redkhey
     </div>
   </div>
 
@@ -1702,7 +1702,7 @@
   const countSpan = document.getElementById('count');
   const activeList = document.getElementById('activeList');
 
-  // Gestion du GIF de fond sur le panneau droit (alternance au clic uniquement)
+  // Gestion du GIF de fond sur le panneau droit (alternance au clic et à chaque élimination en mode automatique)
   const panelAdd = document.querySelector('.panel-add');
   const PANEL_GIFS = ['noel.gif', 'noel2.gif'];
   let currentGifIndex = -1;
@@ -2848,6 +2848,11 @@
       invalidateWheelCache(tab);
       tab.winningIndex = null;
       persistTabs();
+
+      // Changer de GIF à chaque fois qu'une case est éliminée (uniquement en mode automatique)
+      if (tab.id === activeTabId) {
+        switchRightPanelGif();
+      }
 
       // Si Stop a été cliqué pendant le tour : on fige le temps restant dès l'élimination
       if (tab.autoStopRequested) {
