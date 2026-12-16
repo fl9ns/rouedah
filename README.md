@@ -1,5 +1,5 @@
 ## Rouedah
-- version en beta : **0.13.0**
+- version en beta : **0.19.0**
 - code source : [index.html](index.html)
 - tester directement : [par ici](https://rouedah.flens.dev/)
 
